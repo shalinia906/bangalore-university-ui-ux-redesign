@@ -1,0 +1,5 @@
+import React from 'react';
+import { Breadcrumb } from '../components/Breadcrumb';
+import constantImage from '../assets/about-quick/Constant.webp';
+import { alumni } from '../data/alumni';
+export const AlumniPage:React.FC<{onNavigate:(p:string)=>void}>=({onNavigate})=><div className="institutional-page bg-slate-50 min-h-screen"><Breadcrumb items={[{label:'Students',href:'/official/students'},{label:'Alumni'}]} onNavigate={onNavigate}/><main className="fac-detail"><h1 className="fac-title">ALUMNI</h1><img className="fac-constant" src={constantImage} alt="Bangalore University"/><section className="fac-section"><h2>Notable Alumni</h2><p>Bangalore University alumni have contributed across cinema, sport, science, engineering, public service, literature, business, arts and academia.</p><div className="alumni-grid">{alumni.map(a=><article className="alumni-card" key={a.name}>{a.image?<img src={a.image} alt={a.name}/>:<div className="alumni-photo-placeholder">{a.name.split(' ').map(x=>x[0]).slice(0,2).join('')}</div>}<div><h3>{a.name}</h3><span>{a.field}</span><p>{a.description}</p></div></article>)}</div></section></main></div>;

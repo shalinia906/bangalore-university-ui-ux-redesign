@@ -1,0 +1,6 @@
+{
+  "name": "Bangalore University",
+  "description": "Modern institutional redesign of the official Bangalore University (Jnana Bharathi Campus, Bengaluru) website featuring comprehensive academic portals, real-time announcements, admissions, research, examination services, and digital campus access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

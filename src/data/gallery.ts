@@ -1,0 +1,68 @@
+import { GalleryItem } from '../types';
+
+export const universityGallery: GalleryItem[] = [
+  {
+    id: 'gal-1',
+    title: 'Jnana Bharathi Administrative Bhavan & Lush Campus Greenery',
+    category: 'Campus',
+    image: 'https://www.ddebubonline.in/img/campus.jpg?auto=format&fit=crop&w=800&q=80',
+    date: '2026',
+    description: 'The iconic central administrative headquarters of Bangalore University at Jnana Bharathi, surrounded by serene tree-lined boulevards.',
+  },
+  {
+    id: 'gal-2',
+    title: 'Annual Convocation Ceremony at Jnana Jyothi Auditorium',
+    category: 'Convocations',
+    image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80',
+    date: '2026',
+    description: 'Conferment of degrees and gold medal honors to meritorious undergraduate and doctoral scholars.',
+  },
+  {
+    id: 'gal-3',
+    title: 'University Central Library Reading & Research Desks',
+    category: 'Campus',
+    image: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80',
+    date: '2026',
+    description: 'Students and research scholars utilizing rich literature repositories and computerized e-resource portals.',
+  },
+  {
+    id: 'gal-4',
+    title: 'Advanced Spectroscopy & Nanoscience Lab at USIC',
+    category: 'Laboratories',
+    image: 'https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=800&q=80',
+    date: '2026',
+    description: 'High-end analytical instrumentation aiding multidisciplinary physics, chemistry, and biotechnology researchers.',
+  },
+  {
+    id: 'gal-5',
+    title: 'Pristine Ecological Sanctuary of the 1,100-Acre Bio-Park',
+    category: 'Bio-Park',
+    image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80',
+    date: '2026',
+    description: 'Natural biodiversity zone preserving hundreds of indigenous plant species, herbal gardens, and wildlife habitat.',
+  },
+  {
+    id: 'gal-6',
+    title: 'All-India Inter-University Athletics & Sports Championship',
+    category: 'Sports',
+    image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
+    date: '2026',
+    description: 'Athletes competing at the standard 400m synthetic stadium at Jnana Bharathi Campus.',
+  },
+  {
+    id: 'gal-7',
+    title: 'Cultural Fest & National Youth Festival Performance',
+    category: 'Events',
+    image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
+    date: '2026',
+    description: 'Vibrant classical music, folk dance, and theatrical representations by talented university students.',
+  },
+  {
+    id: 'gal-8',
+    title: 'Historic Central College Heritage Clock Tower & Arches',
+    category: 'Campus',
+    image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80',
+    date: '2026',
+    description: 'The architectural heritage of Bangalore University’s historic city campus in the heart of Bengaluru.',
+  },
+];

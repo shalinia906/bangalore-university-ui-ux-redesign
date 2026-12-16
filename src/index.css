@@ -1,0 +1,1457 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-serif: 'Merriweather', Georgia, serif;
+    --font-display: 'Cinzel', 'Plus Jakarta Sans', serif;
+    --bu-navy: #002147;
+    --bu-navy-dark: #001630;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F8FAFC;
+    color: #1e293b;
+    transition: font-size 0.15s ease-in-out;
+  }
+}
+
+.font-display {
+  font-family: 'Cinzel', serif;
+}
+
+.font-serif-academic {
+  font-family: 'Merriweather', serif;
+}
+
+/* Frosted Glass Theme Utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 20px -2px rgba(0, 33, 71, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 16px -1px rgba(0, 33, 71, 0.04), 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(59, 130, 246, 0.4);
+  box-shadow: 0 10px 25px -3px rgba(0, 33, 71, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+.glass-panel-dark {
+  background: rgba(0, 33, 71, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px -4px rgba(0, 15, 35, 0.4);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-pill-dark {
+  background: rgba(0, 33, 71, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Frosted Ambient background mesh */
+.frosted-ambient-bg {
+  position: relative;
+  background-color: #F8FAFC;
+}
+
+.frosted-ambient-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 380px;
+  background: radial-gradient(circle at 20% 0%, rgba(0, 33, 71, 0.07) 0%, transparent 60%),
+              radial-gradient(circle at 80% 10%, rgba(37, 99, 235, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+
+
+/* Bharathiar-inspired utility links in the top institutional bar */
+.bu-utility-bar { background:#075783; color:#fff; border-bottom:1px solid rgba(255,255,255,.18); }
+.bu-utility-inner { width:100%; max-width:none; min-height:38px; margin:0; padding:0 36px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.bu-utility-government { display:flex; align-items:center; gap:10px; color:#f7fbff; font-size:11px; white-space:nowrap; }
+.bu-utility-tools { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:0; min-width:0; }
+.bu-utility-link, .bu-font-control { border:0; text-decoration:none; background:transparent; color:#fff; cursor:pointer; font-size:12px; line-height:1; padding:7px 5px; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+.bu-utility-link:hover, .bu-utility-link.is-active, .bu-font-control:hover, .bu-font-control.is-active { color:#ffd43b; }
+.bu-utility-separator { color:rgba(255,255,255,.72); font-size:12px; user-select:none; }
+.bu-font-control { color:#ffe500; font-size:15px; font-weight:800; padding-left:7px; padding-right:7px; }
+@media (max-width: 1050px) {
+  .bu-utility-inner { padding:0 16px; }
+  .bu-utility-government { display:none; }
+  .bu-utility-tools { width:100%; justify-content:center; }
+}
+@media (max-width: 640px) {
+  .bu-utility-bar { overflow-x:auto; }
+  .bu-utility-inner { min-width:max-content; justify-content:flex-start; padding:0 12px; }
+  .bu-utility-tools { justify-content:flex-start; flex-wrap:nowrap; }
+  .bu-utility-link { font-size:11px; }
+}
+
+/* Portal redesign: restrained institutional UI */
+body { background: #fff; }
+.utility-button, .utility-active { display:inline-flex; align-items:center; gap:4px; color:#dbeafe; background:transparent; border:0; cursor:pointer; padding:2px 0; }
+.utility-button:hover { color:#fff; }
+.utility-active { color:#fbbf24; }
+.portal-link { display:inline-flex; align-items:center; gap:5px; padding:8px 10px; color:#334155; font-size:12px; font-weight:700; border-bottom:2px solid transparent; }
+.portal-link:hover { color:#002147; border-color:#d59a18; }
+.header-action,.primary-action,.icon-action { display:inline-flex; align-items:center; gap:7px; border:1px solid #dbe2ea; background:#f8fafc; color:#334155; padding:9px 13px; border-radius:4px; font-size:12px; font-weight:700; }
+.primary-action { background:#002147; border-color:#002147; color:white; }
+.icon-action { padding:9px; }
+.portal-hero { background:linear-gradient(110deg,#002147 0%,#06355f 62%,#0b4a78 100%); color:white; }
+.portal-hero h1 { max-width:760px; font-family:Georgia,serif; font-size:clamp(2.2rem,4.7vw,4.25rem); line-height:1.05; font-weight:700; letter-spacing:-.025em; margin-top:10px; }
+.eyebrow,.eyebrow-dark { font-size:11px; text-transform:uppercase; letter-spacing:.16em; font-weight:800; }
+.eyebrow { color:#f6c453; }
+.eyebrow-dark { color:#8a5b00; }
+.hero-copy { max-width:700px; color:#dce8f4; line-height:1.75; margin-top:18px; font-size:15px; }
+.hero-primary,.hero-secondary { display:inline-flex; align-items:center; gap:8px; padding:11px 16px; border-radius:3px; font-size:12px; font-weight:800; }
+.hero-primary { background:#f4c04f; color:#102a43; }
+.hero-secondary { border:1px solid rgba(255,255,255,.35); color:white; background:rgba(255,255,255,.06); }
+.hero-info-panel { border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07); padding:26px; }
+.hero-icon { width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25); color:#f6c453; }
+.panel-label { color:#a9bfd3; text-transform:uppercase; letter-spacing:.1em; font-size:10px; font-weight:800; }
+.panel-value { margin-top:4px; font-size:15px; font-weight:700; }
+.hero-rule { height:1px; background:rgba(255,255,255,.16); margin:24px 0; }
+.notice-strip { border-bottom:1px solid #e2e8f0; background:#f8fafc; }
+.notice-label { display:inline-flex; align-items:center; gap:7px; background:#002147; color:white; padding:6px 10px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+.section-wrap { width:100%; max-width:none; margin:0; padding:58px 36px; }
+.section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:22px; }
+.section-heading.compact { margin-bottom:16px; }
+.section-heading h2 { color:#102a43; font-family:Georgia,serif; font-size:30px; margin-top:4px; }
+.section-note { color:#64748b; font-size:13px; max-width:430px; line-height:1.6; }
+.text-link { display:inline-flex; align-items:center; gap:6px; color:#002147; font-size:12px; font-weight:800; white-space:nowrap; }
+.service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid #dbe2ea; border-left:1px solid #dbe2ea; }
+.service-card { display:flex; align-items:center; gap:15px; text-align:left; padding:20px; border-right:1px solid #dbe2ea; border-bottom:1px solid #dbe2ea; background:white; transition:.18s ease; }
+.service-card:hover { background:#f8fafc; box-shadow:inset 4px 0 #d59a18; }
+.service-icon { width:42px;height:42px;display:grid;place-items:center;background:#eef4f8;color:#002147; flex:none; }
+.service-card h3 { color:#102a43; font-size:14px; font-weight:800; }
+.service-card p { color:#64748b; font-size:11px; margin-top:4px; }
+.service-arrow { margin-left:auto; color:#94a3b8; }
+.stats-band { background:#002147; color:white; border-top:4px solid #d59a18; }
+.stats-grid { display:grid; grid-template-columns:repeat(6,1fr); }
+.stat-item { min-height:132px; padding:34px 16px 30px; text-align:center; border-right:1px solid rgba(255,255,255,.13); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.stat-item:last-child { border-right:0; }
+.stat-item strong { display:block; color:#f4c04f; font-family:Georgia,serif; font-size:32px; line-height:1.05; }
+.stat-item span { display:block; color:#d7e3ee; font-size:11px; line-height:1.35; text-transform:uppercase; letter-spacing:.08em; font-weight:700; margin-top:9px; }
+.info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.info-card { min-height:120px; padding:20px; text-align:left; border:1px solid #dbe2ea; background:#fff; position:relative; }
+.info-card:hover { border-color:#aab8c7; background:#f8fafc; }
+.info-card span { color:#8a5b00; font-size:10px; text-transform:uppercase; letter-spacing:.12em; font-weight:800; }
+.info-card h3 { color:#102a43; font-size:16px; margin-top:8px; padding-right:24px; }
+.info-card svg { position:absolute; right:18px; bottom:18px; color:#64748b; }
+.content-columns { display:grid; grid-template-columns:1.35fr .65fr; gap:22px; }
+.content-panel { border:1px solid #dbe2ea; padding:24px; background:#fff; }
+.notification-row { width:100%; display:flex; align-items:center; gap:14px; text-align:left; padding:14px 0; border-top:1px solid #e5eaf0; }
+.notification-row:hover h3 { color:#005a9c; }
+.date-box { width:46px; flex:none; text-align:center; border:1px solid #dbe2ea; padding:5px; }
+.date-box span { display:block; font-size:14px; font-weight:900; color:#002147; }
+.date-box small { font-size:8px; text-transform:uppercase; color:#64748b; }
+.notification-copy { flex:1; }
+.notification-copy h3 { font-size:12px; line-height:1.45; color:#334155; font-weight:750; }
+.notification-copy p { font-size:10px; color:#8a5b00; margin-top:3px; text-transform:uppercase; font-weight:800; }
+.link-list { border-top:1px solid #e5eaf0; }
+.link-list button,.link-list a { width:100%; display:flex; align-items:center; gap:11px; padding:14px 4px; border-bottom:1px solid #e5eaf0; color:#334155; font-size:12px; font-weight:750; text-align:left; }
+.link-list svg { width:16px; height:16px; color:#002147; }
+.link-list button:hover,.link-list a:hover { color:#005a9c; }
+@media (max-width: 900px) { .service-grid,.info-grid { grid-template-columns:repeat(2,1fr); } .stats-grid { grid-template-columns:repeat(3,1fr); } .content-columns { grid-template-columns:1fr; } }
+@media (max-width: 640px) { .section-wrap { padding:40px 16px; } .portal-hero h1 { font-size:2.25rem; } .hero-copy { font-size:14px; } .service-grid,.info-grid { grid-template-columns:1fr; } .stats-grid { grid-template-columns:repeat(2,1fr); } .stat-item { border-bottom:1px solid rgba(255,255,255,.13); } .section-heading { align-items:start; flex-direction:column; } }
+
+/* --------------------------------------------------------------------------
+   Institutional internal-page system
+   -------------------------------------------------------------------------- */
+.institutional-page { background:#f6f8fa; color:#334155; }
+.institutional-page > .bg-gradient-to-r,
+.institutional-page .bg-gradient-to-r { background:linear-gradient(105deg,#002147 0%,#073b68 100%) !important; border-radius:0 !important; }
+.institutional-page .rounded-2xl { border-radius:2px !important; box-shadow:none !important; }
+.institutional-page .rounded-xl { border-radius:3px !important; }
+.institutional-page .rounded-lg { border-radius:3px !important; }
+.institutional-page .shadow-xs,
+.institutional-page .shadow-sm,
+.institutional-page .shadow-md { box-shadow:none !important; }
+.institutional-page .border-slate-200 { border-color:#d8e0e8 !important; }
+.institutional-page h1,.institutional-page h2,.institutional-page h3 { letter-spacing:-.01em; }
+.institutional-page .sticky { box-shadow:none !important; }
+.institutional-page .sticky > div { scrollbar-width:thin; }
+
+/* Make internal-page content read like an institutional portal: quiet surfaces,
+   restrained accents, and consistent section rhythm. */
+.institutional-page .bg-white { background:#fff !important; }
+.institutional-page .bg-blue-50 { background:#f0f5f9 !important; }
+.institutional-page .bg-amber-50 { background:#fbf7ec !important; }
+.institutional-page .bg-emerald-50 { background:#f0f7f4 !important; }
+.institutional-page .bg-purple-50 { background:#f5f3f8 !important; }
+.institutional-page button:not(.hero-primary):not(.hero-secondary) { transition:background .15s ease,color .15s ease,border-color .15s ease; }
+
+/* Page navigation tabs */
+.institutional-page .sticky button { border-radius:2px !important; }
+
+@media (max-width:640px){
+  .institutional-page .sticky { top:0; }
+}
+
+/* --------------------------------------------------------------------------
+   Bharathiar-inspired institutional side menu
+   Structure: left vertical section list + right flyout submenu.
+   Styling is adapted to Bangalore University's identity rather than copied.
+   -------------------------------------------------------------------------- */
+.bu-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #062f5b;
+  color: #fff;
+  border-bottom: 3px solid #e2b33c;
+  box-shadow: 0 2px 8px rgba(0, 25, 55, .18);
+}
+.bu-nav-inner {
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  margin: 0;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bu-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.bu-brand-dot { width: 9px; height: 9px; border-radius: 50%; background: #f4c326; box-shadow: 0 0 0 3px rgba(244,195,38,.15); }
+.bu-nav-actions { display: flex; align-items: center; gap: 8px; }
+.bu-nav-search, .bu-menu-trigger {
+  height: 38px; display: inline-flex; align-items: center; gap: 7px; padding: 0 13px;
+  color: #fff; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+  font-size: 12px; font-weight: 800; cursor: pointer; transition: .15s ease;
+}
+.bu-nav-search:hover, .bu-menu-trigger:hover { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.35); }
+.bu-menu-trigger { text-transform: uppercase; letter-spacing: .08em; }
+.bu-menu-trigger.is-open { background: #f4c326; color: #082b50; border-color: #f4c326; }
+.bu-menu-backdrop { position: fixed; inset: 0; z-index: 70; background: rgba(3,16,34,.62); backdrop-filter: blur(2px); }
+.bu-side-menu {
+  position: fixed; z-index: 80; left: 0; top: 158px; bottom: 0; width: min(540px, 92vw);
+  background: #fff; color: #24364a; box-shadow: 12px 0 30px rgba(0,20,45,.25);
+  transform: translateX(-105%); transition: transform .25s ease; display: flex; flex-direction: column;
+}
+.bu-side-menu.is-open { transform: translateX(0); }
+.bu-side-head { min-height: 104px; padding: 18px 20px; background: linear-gradient(115deg,#07346a,#0d5c8c); color:#fff; display:flex; justify-content:space-between; gap:12px; }
+.bu-side-identity { display:flex; gap:12px; text-align:left; border:0; background:transparent; color:#fff; cursor:pointer; padding:0; }
+.bu-side-mark { width:54px; height:54px; flex:none; display:grid; place-items:center; border:2px solid #f4c326; border-radius:50%; color:#f4c326; font-family:Georgia,serif; font-weight:900; font-size:18px; }
+.bu-side-identity strong { display:block; font-family:Georgia,serif; font-size:18px; letter-spacing:.035em; }
+.bu-side-identity span,.bu-side-identity small { display:block; margin-top:4px; font-size:11px; color:#dcebf7; }
+.bu-side-identity small { color:#f4c326; font-weight:700; }
+.bu-side-close { width:40px; height:40px; flex:none; display:grid; place-items:center; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); color:#fff; cursor:pointer; }
+.bu-side-toolbar { padding:10px 14px; display:flex; gap:8px; border-bottom:1px solid #dbe2e9; background:#f7f9fb; }
+.bu-side-toolbar button { display:inline-flex; align-items:center; gap:6px; padding:8px 10px; border:1px solid #d6dee7; background:#fff; color:#28435c; font-size:11px; font-weight:800; cursor:pointer; }
+.bu-side-content { min-height:0; flex:1; display:grid; grid-template-columns: 230px 310px; overflow:hidden; }
+.bu-side-primary { overflow-y:auto; background:#d71920; padding:0; }
+.bu-menu-group { border-bottom:1px solid rgba(255,255,255,.2); }
+.bu-menu-group-button { width:100%; min-height:50px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 16px; border:0; background:transparent; color:#fff; font-size:13px; font-weight:800; text-transform:uppercase; cursor:pointer; text-align:left; }
+.bu-menu-group-button:hover,.bu-menu-group.active .bu-menu-group-button { background:#b71117; color:#ffef67; }
+.bu-menu-group-label { display:flex; align-items:center; gap:9px; }
+.bu-menu-arrow { opacity:.8; transition:transform .15s ease; }
+.bu-menu-arrow.rotate { transform:rotate(90deg); }
+.bu-side-submenu { overflow-y:auto; overflow-x:visible; background:transparent; position:relative; scrollbar-gutter:stable; }
+.bu-submenu-title { padding:18px 22px 13px; border-bottom:1px solid #dfe5ea; background:#f5f7f9; }
+.bu-submenu-title span { display:block; color:#173b60; font-family:Georgia,serif; font-size:20px; font-weight:700; }
+.bu-submenu-title small { display:block; margin-top:4px; color:#7a8794; font-size:10px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; }
+.bu-submenu-list { padding:7px 0; }
+.bu-submenu-link { width:100%; min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 22px; border:0; border-bottom:1px solid #edf0f3; background:#fff; color:#3d4c5c; font-size:12px; font-weight:700; text-align:left; cursor:pointer; }
+.bu-submenu-link:hover { background:#f6fafc; color:#005a9c; box-shadow:inset 4px 0 #d71920; }
+.bu-submenu-link svg { color:#8a99a7; flex:none; }
+.bu-mobile-submenu { display:none; }
+.bu-side-footer { padding:13px 16px 15px; border-top:1px solid #dbe2e9; background:#062f5b; color:#fff; }
+.bu-quick-label { color:#f4c326; font-size:9px; font-weight:900; letter-spacing:.12em; margin-bottom:8px; }
+.bu-quick-links { display:flex; flex-wrap:wrap; gap:6px; }
+.bu-quick-links button { padding:6px 9px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.07); color:#fff; font-size:10px; font-weight:700; cursor:pointer; }
+.bu-quick-links button:hover { background:rgba(255,255,255,.15); }
+.bu-helpdesk { margin-top:10px; padding-top:9px; border-top:1px solid rgba(255,255,255,.14); color:#b9cede; font-size:10px; display:flex; justify-content:space-between; }
+
+@media (max-width: 800px) {
+  .bu-nav-inner { padding:0 15px; }
+  .bu-nav-search span { display:none; }
+  .bu-nav-search { padding:0 10px; }
+  .bu-side-menu { top: 0; width: min(420px, 94vw); }
+  .bu-side-content { display:block; overflow-y:auto; }
+  .bu-side-primary { overflow:visible; }
+  .bu-side-submenu { display:none; }
+  .bu-menu-group-button { min-height:52px; }
+  .bu-mobile-submenu { display:block; padding:4px 12px 9px; background:#b71117; }
+  .bu-mobile-submenu button { width:100%; display:flex; align-items:center; justify-content:space-between; padding:9px 12px; border:0; border-bottom:1px solid rgba(255,255,255,.14); background:transparent; color:#fff7b0; font-size:11px; text-align:left; cursor:pointer; }
+  .bu-side-footer { margin-top:auto; }
+}
+
+/* PASS 2 — Internal pages: Bharathiar-inspired section directory */
+.institutional-page-layout {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.section-sidebar {
+  position: sticky;
+  top: 76px;
+  background: #fff;
+  border: 1px solid #d7e0e8;
+}
+.section-sidebar-heading {
+  padding: 15px 16px;
+  background: #062f5b;
+  color: #fff;
+  border-bottom: 3px solid #d9ad35;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+.section-sidebar-home,
+.section-sidebar-item {
+  width: 100%;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 0;
+  border-bottom: 1px solid #e6ebef;
+  background: #fff;
+  color: #334e68;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.section-sidebar-home { justify-content: flex-start; gap: 9px; color: #64748b; }
+.section-sidebar-item:hover { background:#f4f8fb; color:#005a9c; }
+.section-sidebar-item.active {
+  background: #eef5fa;
+  color: #002147;
+  box-shadow: inset 4px 0 #d9ad35;
+}
+.section-sidebar-item svg { color:#94a3b8; flex:none; }
+.section-sidebar-item.active svg { color:#d09f20; }
+.institutional-page-main { min-width: 0; }
+.section-mobile-nav { display:none; }
+
+/* Reduce the visual weight of the old tab bars while keeping them available in the source. */
+.institutional-page-main .sticky { display:none; }
+
+@media (max-width: 900px) {
+  .institutional-page-layout { grid-template-columns: 190px minmax(0, 1fr); gap: 16px; }
+  .section-sidebar-heading { font-size:13px; }
+}
+@media (max-width: 700px) {
+  .institutional-page-layout { display:block; padding-top: 22px; }
+  .section-sidebar { display:none; }
+  .section-mobile-nav {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 16px;
+    background:#fff;
+    border-top:1px solid #d8e0e8;
+    border-bottom:1px solid #d8e0e8;
+  }
+  .section-mobile-nav label { color:#64748b; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+  .section-mobile-nav select { flex:1; min-width:0; padding:8px 10px; border:1px solid #cfd9e2; background:#fff; color:#173b60; font-size:12px; font-weight:700; }
+}
+
+
+/* PASS 2.1 — Bharathiar-inspired header quick-link band */
+.bu-header { background:#fff; border-bottom:1px solid #d9e1e8; position:relative; z-index:45; }
+.bu-header-main { width:100%; max-width:none; min-height:118px; margin:0; padding:14px 36px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.bu-header-identity { border:0; background:transparent; padding:0; cursor:pointer; text-align:left; }
+.bu-header-actions { display:flex; align-items:center; gap:8px; }
+.bu-shortcuts-wrap { border-top:1px solid #eef2f5; border-bottom:1px solid #dbe3e9; background:linear-gradient(90deg,#eef6fb,#f9fbfc); }
+.bu-shortcuts { width:100%; max-width:none; margin:0; padding:12px 36px 13px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.bu-shortcut { display:inline-flex; align-items:center; gap:5px; min-height:37px; padding:7px 12px; border:1px solid #c9d5df; border-radius:5px; background:#fff; color:#183b5d; font-size:12px; font-weight:800; cursor:pointer; box-shadow:0 1px 0 rgba(0,0,0,.03); transition:.15s ease; }
+.bu-shortcut:hover { background:#f1f7fb; border-color:#9eb6c9; color:#005a9c; transform:translateY(-1px); }
+.bu-shortcut.highlight { background:#f7d45a; border-color:#e4b72c; color:#172f46; }
+.bu-shortcut.highlight:hover { background:#f2c83e; color:#10263d; }
+.bu-header-meta { background:#062f5b; color:#dbe9f5; font-size:10px; }
+.bu-header-meta-inner { width:100%; max-width:none; min-height:32px; margin:0; padding:0 36px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.bu-header-meta-right { display:inline-flex; align-items:center; gap:5px; color:#f4c326; font-weight:800; }
+@media (max-width:800px){
+ .bu-header-main{min-height:78px;padding:9px 15px;}
+ .bu-header-actions .header-action{display:none;}
+ .bu-shortcuts{justify-content:flex-start; flex-wrap:nowrap; overflow-x:auto; padding:8px 15px 9px; scrollbar-width:none;}
+ .bu-shortcuts::-webkit-scrollbar{display:none;}
+ .bu-shortcut{white-space:nowrap; flex:none;}
+ .bu-header-meta-inner{padding:0 15px;}
+ .bu-header-meta-right{display:none;}
+}
+
+/* --------------------------------------------------------------------------
+   Sitemap — inspired by the reference university's simple directory page.
+   Adapted to Bangalore University's blue/gold visual identity.
+   -------------------------------------------------------------------------- */
+.bu-sitemap-page { min-height: 70vh; background:#fff; color:#111827; position:relative; }
+.bu-sitemap-title-wrap { text-align:center; padding:26px 20px 30px; }
+.bu-sitemap-title-wrap h1 { display:inline-block; margin:0; padding:10px 18px; background:#e5f7ff; color:#075caf; font-size:32px; line-height:1; font-weight:800; letter-spacing:.01em; }
+.bu-sitemap-container { max-width:1280px; margin:0 auto; padding:18px 80px 80px; }
+.bu-sitemap-container h2 { color:#075caf; font-size:24px; font-weight:800; margin:0 0 18px; }
+.bu-sitemap-list { max-width:780px; }
+.bu-sitemap-group { margin:0; }
+.bu-sitemap-group-title { display:flex; align-items:center; gap:8px; width:100%; border:0; background:transparent; text-align:left; padding:6px 0; color:#111; font-size:20px; cursor:pointer; }
+.bu-sitemap-group-title:hover { color:#075caf; }
+.bu-sitemap-group-title .sitemap-chevron { margin-left:4px; color:#64748b; }
+.bu-sitemap-children { margin-left:32px; border-left:2px solid #e7edf3; padding-left:12px; }
+.bu-sitemap-children button { display:block; width:100%; text-align:left; background:transparent; border:0; padding:5px 0; color:#202020; font-size:18px; cursor:pointer; }
+.bu-sitemap-children button:hover { color:#075caf; text-decoration:underline; }
+.bu-sitemap-menu-float { position:absolute; left:0; top:12px; z-index:5; display:flex; align-items:center; gap:9px; border:0; border-radius:0 5px 5px 0; background:#aeb0b3; color:#fff4a8; padding:14px 18px 14px 14px; font-size:18px; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.08); }
+.bu-sitemap-menu-float:hover { background:#8f9195; }
+@media (max-width: 800px) {
+  .bu-sitemap-container { padding:18px 24px 60px; }
+  .bu-sitemap-title-wrap h1 { font-size:27px; }
+  .bu-sitemap-group-title { font-size:18px; }
+  .bu-sitemap-children button { font-size:16px; }
+  .bu-sitemap-menu-float { top:8px; padding:10px 13px; font-size:15px; }
+}
+
+/* Official BU menu tree refinements */
+.bu-menu-group-button.active { background: #a00000; color: #fff; }
+.bu-menu-group-button { color: #fff; }
+.bu-menu-group-button:hover { background: #8e0000; }
+.bu-desktop-tree { padding: 0; background:rgba(20,20,20,.86); color:#fff; overflow:visible; }
+.bu-tree-node { position:relative; border-bottom:1px solid rgba(255,255,255,.16); }
+.bu-tree-node:last-child { border-bottom: 0; }
+.bu-submenu-link.has-children { font-weight:800; }
+.bu-desktop-tree .bu-submenu-link { min-height:46px; padding:10px 22px; border:0; border-bottom:1px solid rgba(255,255,255,.12); background:transparent; color:#fff; font-size:14px; font-weight:600; }
+.bu-desktop-tree .bu-submenu-link:hover, .bu-desktop-tree .bu-tree-node:has(.bu-flyout-tree):hover > .bu-submenu-link { background:rgba(0,0,0,.28); color:#ffe66b; box-shadow:none; }
+.bu-desktop-tree .bu-submenu-link svg { color:#fff; }
+.bu-flyout-tree { display:none; position:absolute; left:100%; top:0; width:290px; background:rgba(20,20,20,.9); box-shadow:8px 8px 20px rgba(0,0,0,.22); z-index:90; }
+.bu-tree-node:hover > .bu-flyout-tree, .bu-tree-node:focus-within > .bu-flyout-tree { display:block; }
+.bu-flyout-link { width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 18px; border:0; border-bottom:1px solid rgba(255,255,255,.14); background:transparent; color:#fff; font-size:13px; text-align:left; cursor:pointer; }
+.bu-flyout-link:hover, .bu-flyout-link:focus { background:rgba(0,0,0,.3); color:#ffe66b; outline:none; }
+.bu-submenu-link .rotate-90, .bu-mobile-node-button .rotate-90 { transform: rotate(90deg); }
+.bu-nested-tree { margin: 0 0 8px 14px; border-left: 2px solid #ead1d1; }
+.bu-nested-link { width: 100%; display:flex; align-items:center; justify-content:space-between; gap:10px; padding: 9px 12px; border:0; background:#fafafa; color:#4a1a1a; font-size:12px; text-align:left; cursor:pointer; }
+.bu-nested-link:hover { background:#f6eeee; color:#8f0000; }
+.bu-mobile-only-tree { display:none; }
+.official-page-hero { background: linear-gradient(110deg,#7d0000,#a80000); color:#fff; padding: 42px 0; border-bottom: 4px solid #e6b400; }
+.official-page-hero h1 { font-family: Georgia, serif; font-size: clamp(28px,4vw,46px); font-weight:800; margin-top:10px; }
+.official-page-hero p { margin-top:8px; color:#f9eaea; font-size:14px; }
+.official-page-kicker { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; }
+.official-sidebar-item, .official-sidebar-child { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; border:0; text-align:left; cursor:pointer; }
+.official-sidebar-item { padding:12px 14px; background:#fff; color:#2b3440; font-size:13px; font-weight:700; }
+.official-sidebar-item:hover { background:#fff7f7; color:#8f0000; }
+.official-sidebar-child { padding:9px 14px 9px 24px; color:#5b6470; font-size:12px; background:#f8fafc; }
+.official-sidebar-child:hover { color:#8f0000; background:#fff; }
+.official-card { min-height:118px; padding:18px; background:#fff; border:1px solid #dfe5eb; display:flex; flex-direction:column; justify-content:space-between; gap:12px; transition:.18s ease; cursor:pointer; }
+.official-card:hover { border-color:#b30000; box-shadow:0 8px 22px rgba(0,0,0,.07); transform:translateY(-1px); }
+.official-card-title { font-size:15px; font-weight:800; color:#202a35; }
+.official-card-link { display:inline-flex; align-items:center; gap:5px; color:#9a0000; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+
+@media (max-width: 799px) {
+  .bu-desktop-tree { display:none; }
+  .bu-mobile-only-tree { display:block; }
+  .bu-side-content { display:block; overflow-y:auto; }
+  .bu-side-primary { overflow:visible; }
+  .bu-side-submenu { display:block; }
+  .bu-menu-group-button { min-height:44px; }
+  .bu-mobile-tree { padding: 4px 10px 18px; background:#fff; }
+  .bu-mobile-node { border-bottom:1px solid #edf1f5; }
+  .bu-mobile-node-button { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 8px; border:0; background:#fff; color:#2c3742; font-size:13px; text-align:left; cursor:pointer; }
+  .bu-mobile-node-button:hover { color:#900000; background:#fff8f8; }
+  .bu-mobile-node .bu-mobile-tree { padding: 0 0 0 14px; background:#fafafa; border-left:2px solid #ead1d1; }
+}
+
+/* Pass 19: official Bangalore University home imagery */
+.home-campus-slider{position:relative;width:100%;height:clamp(330px,52vw,590px);overflow:hidden;background:#082d50}
+.home-campus-slider>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .8s ease}
+.home-campus-slider>img.active{opacity:1}
+.home-campus-slider>img.preserve-full-image{object-fit:contain;object-position:center;background:#082d50}
+.home-slide-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:64px;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;border:0;transition:background .2s}
+.home-slide-arrow:hover{background:rgba(0,0,0,.52)}
+.home-slide-arrow.left{left:18px}.home-slide-arrow.right{right:18px}.home-slide-arrow svg{width:28px;height:28px}
+.home-slide-dots{position:absolute;z-index:2;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.home-slide-dots button{width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:rgba(0,0,0,.25);box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.home-slide-dots button.active{background:#fff}
+.home-photo-gallery{background:#fff}
+.home-gallery-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.home-gallery-card{margin:0;background:#fff;border:1px solid #e2e8f0;box-shadow:0 6px 18px rgba(15,23,42,.06);overflow:hidden}
+.home-gallery-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.home-gallery-card figcaption{padding:12px 14px;text-align:center;font-size:14px;font-weight:700;color:#1e293b}
+@media(max-width:900px){.home-gallery-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.home-campus-slider{height:300px}.home-slide-arrow{width:38px;height:50px}.home-slide-arrow.left{left:8px}.home-slide-arrow.right{right:8px}.home-gallery-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.home-gallery-card{min-width:82%;scroll-snap-align:start}}
+
+/* PASS 24 — reliable third-level fly-out column */
+@media (min-width: 800px) {
+  .bu-side-menu { width:min(830px,96vw); }
+  .bu-side-content { grid-template-columns:230px 310px 290px; overflow:hidden; }
+  .bu-side-submenu { overflow-y:auto; overflow-x:hidden; }
+  .bu-side-third { display:none; overflow-y:auto; background:rgba(20,20,20,.94); border-left:1px solid rgba(255,255,255,.14); }
+  .bu-side-third.is-visible { display:block; }
+  .bu-third-link { width:100%; min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 18px; border:0; border-bottom:1px solid rgba(255,255,255,.14); background:transparent; color:#fff; font-size:13px; text-align:left; cursor:pointer; }
+  .bu-third-link:hover,.bu-third-link:focus { background:rgba(0,0,0,.32); color:#ffe66b; outline:none; }
+  .bu-desktop-tree .bu-submenu-link.nested-active { background:rgba(0,0,0,.32); color:#ffe66b; }
+  .bu-flyout-tree { display:none !important; }
+}
+@media (max-width:799px){ .bu-side-third{display:none!important;} }
+
+/* PASS 24 — About BU verified content */
+.about-source-card{background:#fff;border:1px solid #dbe3ea;padding:28px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
+.about-source-card h2{font-size:24px;font-weight:800;color:#14263a;margin-bottom:20px}.about-source-card p{font-size:16px;line-height:1.8;color:#293b4d;margin:0 0 14px}
+.about-doc-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px;border:1px solid #dbe3ea;background:#f8fafc;color:#123d70;text-decoration:none}.about-doc-row span,.about-doc-row b{display:flex;align-items:center;gap:10px}.about-doc-row svg{width:18px}.about-doc-row:hover{border-color:#a40000;background:#fff8f8}
+.crest-layout{display:grid;grid-template-columns:180px 1fr;gap:30px;align-items:start}.crest-emblem{width:160px;height:160px;border:4px double #d7aa18;border-radius:50%;display:grid;place-items:center;font:900 42px Georgia,serif;color:#0b4676;background:#f8fbff}
+.policy-list{border-top:1px solid #e3e8ed}.policy-row{display:flex;gap:12px;align-items:center;padding:13px 4px;border-bottom:1px solid #e9edf1;color:#28351d;font-size:15px}.policy-row svg{width:17px;color:#8e0000;flex:none}.official-source-link{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#8e0000;text-decoration:none}.official-source-link svg{width:16px}.inline-icon{width:23px;vertical-align:-4px;margin-right:8px}.pdf-frame{height:680px;border:1px solid #d6dee6;background:#f1f5f9}.pdf-frame iframe{width:100%;height:100%;border:0}.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.achievement-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:18px;border:1px solid #dbe3ea;background:#f8fafc;text-decoration:none;color:#17283b}.achievement-card>svg:first-child{color:#b38300}.achievement-card>svg:last-child{width:17px;color:#8e0000}.achievement-card strong,.achievement-card span{display:block}.achievement-card span{font-size:12px;color:#657484;margin-top:4px}.achievement-card:hover{background:#fff8f8;border-color:#a40000}
+@media(max-width:700px){.crest-layout{grid-template-columns:1fr}.crest-emblem{margin:auto}.achievement-grid{grid-template-columns:1fr}.about-doc-row{align-items:flex-start;flex-direction:column}.pdf-frame{height:520px}}
+/* Pass 25: affiliation + constituent units */
+.crest-motto{background:#f8d34d;color:#102a43;font-weight:800;padding:.12rem .3rem;border-radius:.25rem;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.affiliated-doc-grid{display:grid;gap:14px;margin-top:18px}.affiliated-doc-card{display:grid;grid-template-columns:92px 34px 1fr 28px;align-items:center;gap:14px;padding:18px;border:1px solid #d9e2ec;border-radius:10px;background:#fff;color:#102a43;text-decoration:none;transition:.18s ease}.affiliated-doc-card:hover{transform:translateY(-2px);border-color:#d5a500;box-shadow:0 8px 24px rgba(15,42,67,.09)}.affiliated-doc-card .doc-year{font-weight:900;color:#a80000}.affiliated-doc-card strong,.affiliated-doc-card span{display:block}.affiliated-doc-card span{font-size:.9rem;color:#627d98;margin-top:4px}
+.unit-hero-image{width:100%;max-height:500px;object-fit:cover;border-radius:12px;border:1px solid #d9e2ec;margin-bottom:18px}.unit-tabs{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 24px}.unit-tabs a{background:#a31317;color:white;padding:12px 22px;text-decoration:none;font-weight:800}.unit-tabs a:hover{background:#7e0f12}.about-source-card h3{font-size:1.2rem;font-weight:800;color:#102a43;margin:22px 0 8px}.about-source-card p{line-height:1.75;color:#334e68}.unit-dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #d9e2ec;margin-top:16px}.unit-dept-grid>div{padding:16px;border-right:1px solid #d9e2ec;border-bottom:1px solid #d9e2ec;background:#fff;font-weight:700;color:#243b53}
+@media(max-width:700px){.affiliated-doc-card{grid-template-columns:70px 26px 1fr}.affiliated-doc-card>svg:last-child{display:none}.unit-dept-grid{grid-template-columns:1fr}.unit-tabs a{width:100%}}
+#faculty-law table th,#faculty-law table td{border:1px solid #d9dee7;padding:.85rem;vertical-align:top}#faculty-law table th{background:#f7f8fa;font-weight:700;color:#172033}#faculty-law table a{color:#1266b3;font-weight:600;text-decoration:none}#faculty-law table a:hover{text-decoration:underline}
+
+/* Pass 33 — University Law College complete tabbed content */
+.law-unit-page{background:#fff;border:1px solid #dbe3ea;box-shadow:0 6px 20px rgba(15,23,42,.04);padding:28px}
+.law-unit-title{text-align:center;font-size:26px;font-weight:800;color:#172b3a;margin:0 0 18px;letter-spacing:.02em}
+.law-unit-hero{display:block;width:100%;height:auto;max-height:500px;object-fit:cover;margin:0 auto;border:1px solid #e2e8f0}
+.law-tabs{justify-content:center;margin:0 0 26px;gap:1px}.law-tabs a{border-radius:0;min-height:48px;display:flex;align-items:center;justify-content:center}.law-tabs a.active{background:#fff;color:#b21d22;box-shadow:inset 0 -3px 0 #b21d22}
+.law-tab-panel{border:0;box-shadow:none;padding:8px 4px 4px}.law-numbered{margin:8px 0 20px 24px;color:#334e68;line-height:1.75}.law-numbered>li{margin-bottom:10px}.law-numbered ul{list-style:lower-alpha;margin:6px 0 0 24px}.law-resource-list{display:grid;gap:8px;margin-top:18px;font-weight:700;color:#263b4d}.law-table{width:100%;border-collapse:collapse;background:#fff}.law-table th,.law-table td{border:1px solid #d8dee6;padding:13px 12px;vertical-align:top}.law-table th{background:#f8fafc;color:#1f2937;font-weight:800}.profile-actions{display:flex;flex-wrap:wrap;gap:10px}.profile-actions a{color:#1769aa;font-weight:700;text-decoration:none}.profile-actions a:hover{text-decoration:underline}.law-info-sections{display:grid;gap:16px}.law-info-sections section{padding:18px 20px;border:1px solid #dbe3ea;border-left:4px solid #a31317;background:#fff}.law-info-sections section h3{margin-top:0}.law-info-sections ul{list-style:disc;margin:8px 0 0 20px;color:#334e68;line-height:1.7}.law-info-sections li{margin-bottom:7px}
+@media(max-width:900px){.law-unit-page{padding:18px}.law-tabs a{flex:1 1 45%;text-align:center}.law-unit-title{font-size:22px}}
+@media(max-width:600px){.law-unit-page{padding:12px}.law-tabs a{flex-basis:100%}.law-table{min-width:850px}.publication-table{min-width:680px}}
+
+/* Pass 34 — University Law College About brochure */
+.law-brochure-card{margin-top:1.5rem;padding:1.25rem 1.35rem;border:1px solid #d8dee8;border-left:4px solid #b32025;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:1.25rem;border-radius:.4rem}.law-brochure-card h3{margin:0 0 .35rem}.law-brochure-card p{margin:0;color:#475569}.law-brochure-card .profile-actions{flex-shrink:0}@media(max-width:640px){.law-brochure-card{align-items:flex-start;flex-direction:column}}
+
+/* Pass 35 — Physical Education constituent unit */
+.pe-unit-hero{max-height:360px;object-fit:cover}.pe-tabs a.active{background:#fff;color:#a31317;border:1px solid #d8dee6;border-bottom-color:#fff}.pe-intake-table{max-width:520px;margin:10px 0 22px}.pe-faculty-table{min-width:900px}.pe-profile-note{font-size:.9rem!important;color:#64748b!important;margin-top:12px!important}.pe-facility-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}.pe-facility-grid section{border:1px solid #dbe3ea;border-left:4px solid #a31317;padding:16px 18px;background:#fff}.pe-facility-grid section h3{margin-top:0}.pe-facility-grid section p{margin-bottom:0}
+@media(max-width:700px){.pe-facility-grid{grid-template-columns:1fr}.pe-faculty-table{min-width:850px}}
+
+/* Pass 37 — UVCE clickable department pages */
+.uvce-hero-image{width:100%;max-height:420px;object-fit:cover;display:block}
+.uvce-clickable-grid button{border:1px solid #e2e8f0;background:#fff;padding:18px;text-align:left;font-weight:700;cursor:pointer;transition:.18s ease;display:flex;flex-direction:column;gap:7px;color:#7f1d1d}
+.uvce-clickable-grid button:hover,.uvce-clickable-grid button:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,23,42,.10);border-color:#991b1b;outline:none}
+.uvce-clickable-grid button span{font-size:.78rem;font-weight:600;color:#64748b}
+.uvce-back{margin-bottom:16px;border:0;background:#991b1b;color:#fff;padding:9px 14px;border-radius:6px;font-weight:700;cursor:pointer}
+.uvce-department-page h1{font-size:1.8rem;font-weight:800;margin-bottom:24px;color:#1f2937}
+.uvce-department-page h2{margin-top:26px}.uvce-department-page h3{margin-top:18px}
+.uvce-contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.uvce-contact-grid>div{border:1px solid #e2e8f0;background:#f8fafc;padding:15px;border-radius:8px;display:flex;flex-direction:column;gap:6px}
+.uvce-contact-grid span{color:#334155}.uvce-contact-grid small{color:#64748b;line-height:1.45}
+@media(max-width:760px){.uvce-contact-grid{grid-template-columns:1fr}.uvce-clickable-grid{grid-template-columns:1fr!important}}
+
+/* PASS 48 — Quick Access About visual storytelling + web organogram */
+.about-story{display:grid;gap:18px}.about-intro-panel,.about-copy-card,.about-closing{background:#fff;border:1px solid #dbe3ea;padding:26px 28px;box-shadow:0 5px 18px rgba(15,23,42,.035)}.about-intro-panel{border-top:4px solid #0b3b69}.about-kicker{display:inline-block;color:#9b1c1f;font-size:.75rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}.about-intro-panel h2,.about-copy-card h3{color:#102f53;font-weight:850}.about-intro-panel h2{font-size:1.65rem;margin:0 0 12px}.about-copy-card h3{font-size:1.12rem;margin:0 0 10px}.about-story p{color:#40556b;line-height:1.85;margin:0;font-size:.96rem}.about-milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.about-milestones>div{background:linear-gradient(145deg,#0b3b69,#123f6a);color:#fff;min-height:112px;padding:20px;border-bottom:4px solid #e4b31b;display:flex;flex-direction:column;justify-content:center}.about-milestones strong{font:800 1.8rem Georgia,serif;color:#ffd54a}.about-milestones span{font-size:.78rem;font-weight:700;margin-top:4px}.about-copy-card.accent{background:#f8fbff;border-left:4px solid #d9aa13}.faculty-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px}.faculty-chips span{background:#eef4f9;border:1px solid #d4e0eb;color:#173e68;padding:7px 11px;font-size:.78rem;font-weight:800}.about-closing{background:#0b3158;border:0;border-bottom:5px solid #d9aa13}.about-closing p{color:#edf4fa}.about-closing strong{display:block;margin-top:18px;color:#ffd54a;font:800 1.05rem Georgia,serif;letter-spacing:.08em;text-align:center}.org-tree{margin:8px 0 30px;padding:30px 20px;background:#f8fafc;border:1px solid #dbe3ea;overflow-x:auto;text-align:center}.org-node{background:#234f77;color:#fff;border-radius:22px;padding:9px 13px;font-size:.75rem;font-weight:750;box-shadow:0 2px 5px rgba(15,23,42,.12)}.org-root{background:#d5a713;color:#172033;font-size:.92rem;max-width:190px;margin:0 auto 38px;position:relative}.org-root:after{content:"";position:absolute;width:2px;height:28px;background:#9aa8b5;left:50%;bottom:-28px}.org-branches{min-width:720px;display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:35px;position:relative;border-top:2px solid #9aa8b5;padding-top:22px}.org-column{display:grid;gap:10px;align-content:start}.org-column .org-node{position:relative}.org-major{background:#d28b3f;color:#172033}.org-committees .org-node{background:#1767a0}.org-bottom{min-width:720px;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:34px;border-top:2px solid #9aa8b5;padding-top:20px}.org-bottom .org-node{border-radius:8px;background:#245b82;padding:9px 6px;font-size:.66rem}.org-pdf{border-top:1px solid #e2e8f0;padding-top:24px}.org-pdf h3{margin-top:0!important}@media(max-width:760px){.about-milestones{grid-template-columns:repeat(2,1fr)}.about-intro-panel,.about-copy-card,.about-closing{padding:20px}.org-tree{padding:24px 12px}}@media(max-width:460px){.about-milestones{grid-template-columns:1fr}}
+
+/* PASS 49 — Vice Chancellor message + corrected organogram */
+.vc-home-section{background:#fff;padding:34px 20px;border-bottom:1px solid #e2e8f0}.vc-home-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:210px 1fr;gap:34px;align-items:center}.vc-photo-wrap{display:flex;justify-content:center;align-self:stretch}.vc-photo-wrap img{width:190px;height:215px;object-fit:cover;object-position:center top;border-radius:12px;background:#fff}.vc-home-copy h2{font-size:1.65rem;font-weight:800;color:#172033;margin:3px 0 10px}.vc-home-copy>p:last-of-type{font-size:.96rem;line-height:1.8;color:#334155;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.vc-read-more{margin-top:15px;display:inline-flex;align-items:center;gap:8px;background:#a71919;color:#fff;font-weight:800;padding:10px 16px;border-radius:6px}.vc-modal-backdrop{position:fixed;inset:0;z-index:150;background:rgba(2,6,23,.7);display:flex;align-items:center;justify-content:center;padding:24px}.vc-modal{width:min(980px,100%);max-height:90vh;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}.vc-modal-head{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid #e2e8f0}.vc-modal-head h2{font-size:1.55rem;font-weight:800}.vc-modal-head button{padding:8px;border-radius:8px}.vc-modal-body{padding:28px;overflow:auto;max-height:calc(90vh - 95px);color:#334155;line-height:1.8}.vc-modal-body>p{margin:0 0 18px}.vc-modal-intro{display:grid;grid-template-columns:145px 1fr;gap:22px;align-items:start;margin-bottom:20px}.vc-modal-intro img{width:145px;border-radius:10px}.vc-modal-intro p{margin:0;font-weight:600;color:#1e293b}.org-tree-accurate{position:relative;padding-top:16px}.org-main-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(210px,1fr);gap:55px;margin-top:34px;align-items:start}.org-admin-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}.org-tree-accurate .org-dark{background:#3f4038;color:white;border-color:#3f4038}.org-pdf-actions{margin-top:32px;padding:22px;border-top:1px solid #e2e8f0}.org-pdf-actions h3{font-weight:800;font-size:1.1rem}.org-pdf-actions p{font-size:.9rem;color:#64748b;margin:5px 0 15px}.org-action-row{display:flex;flex-wrap:wrap;gap:10px}.org-action{display:inline-flex;align-items:center;gap:8px;border:1px solid #002147;color:#002147;padding:10px 14px;border-radius:8px;font-size:.86rem;font-weight:800}.org-action svg{width:16px;height:16px}.org-action.primary{background:#002147;color:#fff}
+@media(max-width:760px){.vc-home-inner{grid-template-columns:1fr;text-align:center}.vc-photo-wrap img{width:160px;height:185px}.vc-read-more{margin-inline:auto}.vc-modal-backdrop{padding:10px}.vc-modal-head,.vc-modal-body{padding:18px}.vc-modal-intro{grid-template-columns:1fr;text-align:left}.vc-modal-intro img{width:120px}.org-main-grid,.org-admin-pair{grid-template-columns:1fr;gap:18px}.org-main-grid{gap:26px}.org-bottom{grid-template-columns:1fr 1fr!important}}
+
+/* PASS 52 — full-bleed desktop shell and enlarged institutional header */
+@media (min-width: 1281px){
+  .bu-header-identity .w-14{width:4.5rem!important;height:4.5rem!important}
+  .bu-header-identity h1{font-size:1.65rem!important}
+  .bu-header-identity p{font-size:.82rem!important}
+  .bu-shortcut{padding:10px 14px;font-size:12px}
+  .bu-nav-brand{font-size:17px}
+}
+@media (max-width:800px){
+  .bu-utility-inner,.bu-header-main,.bu-shortcuts,.bu-header-meta-inner,.bu-nav-inner{padding-left:15px;padding-right:15px}
+  .bu-header-main{min-height:82px}
+  .bu-nav-inner{height:54px}
+}
+
+/* PASS 53 — supplied official BU logo + filled institutional header */
+.bu-header-main{min-height:142px;padding:16px 30px}
+.bu-official-logo{width:104px!important;height:104px!important}
+.bu-header-identity h1{font-size:2rem!important;line-height:1.05}
+.bu-header-identity p{font-size:.86rem!important;margin-top:3px}
+.bu-header-actions{gap:10px}
+.bu-header-actions .header-action,.bu-header-actions .primary-action{min-height:42px;padding:0 15px}
+.bu-shortcuts{padding:14px 30px 15px;gap:10px}
+.bu-shortcut{min-height:42px;padding:9px 14px;font-size:12.5px}
+.bu-header-meta-inner{min-height:34px;padding:0 30px}
+
+/* one shared full-width desktop content rhythm */
+@media (min-width:901px){
+  .vc-home-section{padding-left:30px;padding-right:30px}
+  .vc-home-inner{max-width:none;width:100%;grid-template-columns:260px minmax(0,1fr);gap:42px}
+  .vc-photo-wrap img{width:225px;height:255px}
+  .institutional-page-layout,.official-page-shell,.official-content-shell,.page-shell,.page-container{max-width:none!important;width:100%!important}
+}
+@media (max-width:800px){
+  .bu-header-main{min-height:92px;padding:10px 15px}
+  .bu-official-logo{width:70px!important;height:70px!important}
+  .bu-header-identity h1{font-size:1.25rem!important}
+  .bu-header-identity p{font-size:.68rem!important}
+}
+
+/* PASS 54 — Bharathiar-inspired filled header proportions using the supplied BU crest as a transparent PNG asset */
+.bu-utility-inner{padding-left:18px!important;padding-right:18px!important}
+.bu-header-main{min-height:190px!important;padding:18px 28px!important}
+.bu-header-identity{flex:1;min-width:0}
+.bu-official-identity{gap:24px!important;width:100%}
+.bu-official-logo{width:150px!important;height:150px!important;object-fit:contain!important;filter:none!important}
+.bu-header-identity h1{font-size:clamp(2.6rem,4vw,4.6rem)!important;line-height:.98!important;letter-spacing:.025em!important;color:#082d5a!important}
+.bu-header-identity .bu-official-identity>div{min-width:0}
+.bu-header-identity .bu-official-identity>div>div:first-child span:first-child{font-size:clamp(1rem,1.35vw,1.45rem)!important}
+.bu-header-identity p{font-size:clamp(.9rem,1vw,1.08rem)!important;margin-top:7px!important}
+.bu-header-actions{margin-left:auto;flex-shrink:0;gap:12px!important}
+.bu-header-actions .header-action,.bu-header-actions .primary-action{min-height:48px!important;padding:0 18px!important;font-size:13px!important}
+.bu-shortcuts-wrap{width:100%}
+.bu-shortcuts{justify-content:space-between!important;gap:10px!important;padding:13px 22px 14px!important}
+.bu-shortcut{flex:1 1 auto;min-height:44px;justify-content:center;white-space:nowrap}
+.bu-header-meta-inner{padding-left:18px!important;padding-right:18px!important}
+@media(max-width:1050px){
+ .bu-header-main{min-height:150px!important}
+ .bu-official-logo{width:118px!important;height:118px!important}
+ .bu-header-identity h1{font-size:clamp(2rem,4.2vw,3.2rem)!important}
+ .bu-shortcuts{justify-content:center!important}
+ .bu-shortcut{flex:0 1 auto}
+}
+@media(max-width:800px){
+ .bu-header-main{min-height:105px!important;padding:10px 15px!important}
+ .bu-official-logo{width:82px!important;height:82px!important}
+ .bu-official-identity{gap:12px!important}
+ .bu-header-identity h1{font-size:1.45rem!important}
+ .bu-header-identity .bu-official-identity>div>div:first-child span:first-child{font-size:.72rem!important}
+ .bu-header-identity p{font-size:.68rem!important}
+ .bu-header-actions{gap:6px!important}
+ .bu-header-actions .header-action,.bu-header-actions .primary-action{min-height:38px!important;padding:0 10px!important;font-size:11px!important}
+ .bu-shortcuts{padding:10px 15px!important;justify-content:flex-start!important;overflow-x:auto;flex-wrap:nowrap!important}
+ .bu-shortcut{flex:0 0 auto;min-height:38px}
+}
+
+
+/* PASS 55 — homepage welcome + highlighted scrolling notices */
+.welcome-home-section{background:linear-gradient(180deg,#fff 0%,#f8fafc 100%);border-bottom:1px solid #e2e8f0;padding:46px 30px 44px}
+.welcome-home-inner{width:100%;max-width:none;text-align:center;margin:0 auto}
+.welcome-home-inner h1{color:#0b3a6d;font-size:clamp(2rem,3vw,3.2rem);font-weight:900;letter-spacing:-.03em;margin:0 0 24px}
+.welcome-story-card{position:relative;width:100%;display:flex;text-align:left;background:#fff;border:1px solid #dbe3ed;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(15,23,42,.07)}
+.welcome-story-accent{width:7px;flex:0 0 7px;background:linear-gradient(180deg,#a71919 0 55%,#d5a20b 55% 100%)}
+.welcome-story-content{width:100%;padding:26px 30px 24px}
+.welcome-story-content p{color:#42526a;font-size:19px;line-height:1.72;margin:0 0 12px}
+.welcome-story-content .welcome-lead{color:#24364f;font-size:20px;line-height:1.72;font-weight:650;margin-bottom:22px}
+
+.welcome-highlight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:4px 0 22px}
+.welcome-highlight{min-height:92px;padding:17px 20px;border-radius:10px;background:linear-gradient(135deg,#0b3a6d,#124f8c);border-bottom:4px solid #d5a20b;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.welcome-highlight strong{font-size:24px;line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.welcome-highlight span{font-size:14px;line-height:1.35;margin-top:6px;font-weight:700;opacity:.94;text-transform:uppercase;letter-spacing:.045em}
+.welcome-story-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.welcome-story-columns p{margin:0!important;padding:3px 0 3px 20px;border-left:3px solid #a71919}
+
+.welcome-story-footer{margin-top:20px;padding-top:17px;border-top:1px solid #e6ebf1;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.welcome-story-label{color:#0b3a6d;font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.welcome-read-more{margin:0;display:inline-flex;align-items:center;gap:8px;background:#a71919;color:#fff;padding:11px 18px;border-radius:6px;font-weight:850;white-space:nowrap}
+.welcome-read-more:hover{background:#861414}
+.notice-ticker{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;background:#a71919;color:#fff;overflow:hidden;box-shadow:0 3px 12px rgba(127,29,29,.18)}
+.notice-ticker-label{display:flex;align-items:center;gap:8px;padding:14px 22px;background:#7f1111;font-weight:900;text-transform:uppercase;letter-spacing:.12em;white-space:nowrap;z-index:2}
+.notice-ticker-window{overflow:hidden;display:flex;align-items:center}
+.notice-ticker-track{display:flex;align-items:center;width:max-content;animation:bu-notice-scroll 42s linear infinite}
+.notice-ticker-window:hover .notice-ticker-track,.notice-ticker-window:focus-within .notice-ticker-track{animation-play-state:paused}
+.notice-ticker-item{display:inline-flex;align-items:center;gap:24px;color:#fff;padding:0 20px;white-space:nowrap;font-size:.92rem;font-weight:650;min-height:48px}
+.notice-ticker-item:hover{text-decoration:underline;text-underline-offset:4px}
+.notice-dot{font-size:1.25rem;color:#fbbf24}
+.notice-ticker-all{padding:0 22px;background:#7f1111;color:#fff;font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;z-index:2}
+@keyframes bu-notice-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.welcome-home-section{padding:34px 18px}.welcome-story-content{padding:20px 18px}.welcome-highlight-grid,.welcome-story-columns{grid-template-columns:1fr}.welcome-story-content p{font-size:18px}.welcome-story-content .welcome-lead{font-size:19px}.welcome-story-footer{align-items:flex-start;flex-direction:column}.welcome-story-label{line-height:1.5}.notice-ticker{grid-template-columns:auto minmax(0,1fr)}.notice-ticker-label{padding:12px 14px}.notice-ticker-all{display:none}.notice-ticker-item{min-height:44px;font-size:.82rem;padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.notice-ticker-track{animation:none}}
+
+
+/* PASS 58 — full-width internal/submenu pages + authoritative Authorities menu */
+/* Internal public pages use the viewport width; readable edge padding replaces narrow centered shells. */
+.institutional-page > main[class*="max-w-"],
+.institutional-page main[class*="max-w-"],
+main[class*="max-w-7xl"],
+main[class*="max-w-6xl"],
+main[class*="max-w-5xl"],
+.official-page-hero > div[class*="max-w-"],
+.institutional-page-layout[class*="max-w-"],
+.official-page-shell[class*="max-w-"],
+.official-content-shell[class*="max-w-"] {
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+/* Desktop content gets only a modest safety gutter, not a centered-page gap. */
+.institutional-page > main[class*="max-w-"],
+.institutional-page main[class*="max-w-"],
+main[class*="max-w-7xl"],
+main[class*="max-w-6xl"],
+main[class*="max-w-5xl"] {
+  padding-left:32px!important;
+  padding-right:32px!important;
+}
+.official-page-hero > div[class*="max-w-"],
+.institutional-page-layout[class*="max-w-"] {
+  padding-left:32px!important;
+  padding-right:32px!important;
+}
+/* Agreed public body copy baseline. Component-specific labels/headings keep their hierarchy. */
+.institutional-page p,
+.institutional-page li,
+.official-content-shell p,
+.official-content-shell li,
+.about-source-card p,
+.about-source-card li { font-size:19px; }
+@media(max-width:800px){
+  .institutional-page > main[class*="max-w-"],
+  .institutional-page main[class*="max-w-"],
+  main[class*="max-w-7xl"],main[class*="max-w-6xl"],main[class*="max-w-5xl"],
+  .official-page-hero > div[class*="max-w-"],
+  .institutional-page-layout[class*="max-w-"] {padding-left:18px!important;padding-right:18px!important}
+}
+
+/* PASS 59 — enforce the agreed 19px body-copy baseline in rendered content */
+/* Authority/member rows are div-based rather than <p>, so Pass 58 did not catch them. */
+.institutional-page main section [class~="text-sm"] {
+  font-size:19px!important;
+  line-height:1.65!important;
+}
+.institutional-page main section [class~="text-slate-600"] {
+  font-size:19px!important;
+  line-height:1.65!important;
+}
+/* Homepage narrative copy follows the same 19px body standard. */
+.vc-home-copy>p:last-of-type,
+.vc-modal-body>p,
+.section-note,
+.service-card p,
+.notification-copy h3,
+.link-list button,
+.link-list a {
+  font-size:19px!important;
+  line-height:1.65!important;
+}
+/* Welcome body remains 19px on every breakpoint; only the lead stays 20px. */
+@media(max-width:700px){
+  .welcome-story-content p{font-size:19px!important}
+  .welcome-story-content .welcome-lead{font-size:20px!important}
+}
+
+
+/* PASS 60 — full-width, larger internal-page breadcrumbs */
+.institutional-page > nav:first-child,
+nav[aria-label="Breadcrumb"],
+.bu-breadcrumb {
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+/* Breadcrumb component: remove its old centered max-width shell and enlarge the trail. */
+.institutional-page > nav:first-child > div,
+body nav.bg-slate-100.border-b > div.max-w-7xl {
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+body nav.bg-slate-100.border-b {
+  font-size:18px!important;
+  line-height:1.45!important;
+  padding:13px 30px!important;
+}
+body nav.bg-slate-100.border-b button,
+body nav.bg-slate-100.border-b span {
+  font-size:18px!important;
+}
+body nav.bg-slate-100.border-b svg {
+  width:18px!important;
+  height:18px!important;
+}
+@media(max-width:800px){
+  body nav.bg-slate-100.border-b{font-size:16px!important;padding:11px 18px!important}
+  body nav.bg-slate-100.border-b button,body nav.bg-slate-100.border-b span{font-size:16px!important}
+  body nav.bg-slate-100.border-b svg{width:16px!important;height:16px!important}
+}
+
+/* PASS 70 — Affiliated Colleges: Bharathiar-inspired categorized directory + official PDFs */
+.affiliated-layout{width:100%;max-width:none;margin:0;display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;padding:34px 30px 50px}
+.affiliated-pdf-sidebar{background:#fff;border:1px solid #d7e1ea;padding:20px;align-self:start;position:sticky;top:18px;box-shadow:0 4px 18px rgba(15,42,67,.05)}
+.affiliated-pdf-sidebar h2{font-size:22px;font-weight:900;color:#102a43;margin:0 0 4px}.affiliated-pdf-sidebar>p{font-size:15px!important;color:#627d98;margin:0 0 16px}
+.affiliated-pdf-list{display:grid;gap:9px}.affiliated-pdf-list a{display:grid;grid-template-columns:24px 1fr 20px;gap:10px;align-items:center;padding:12px 10px;border:1px solid #dbe5ee;background:#f8fafc;color:#102a43;text-decoration:none}.affiliated-pdf-list a:hover{border-color:#0c8ed9;background:#eef8ff}.affiliated-pdf-list svg{width:19px}.affiliated-pdf-list b,.affiliated-pdf-list small{display:block}.affiliated-pdf-list b{color:#a80000;font-size:15px}.affiliated-pdf-list small{font-size:12px;line-height:1.35;color:#526d82;margin-top:3px}
+.affiliated-directory{min-width:0}.affiliated-directory-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.affiliated-directory-head h2{font-size:30px;font-weight:900;color:#0b4f88;margin:0}.affiliated-directory-head p{font-size:16px!important;color:#526d82;margin:3px 0 0}.affiliated-search{width:min(420px,100%);display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #b8c9d8;padding:10px 13px}.affiliated-search svg{width:19px;color:#0b6fab}.affiliated-search input{width:100%;border:0;outline:0;font-size:15px;background:transparent}
+.college-category{border:1px solid #1599e1;background:#fff;margin-bottom:16px}.college-category-head{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:#1197dc;color:#fff;padding:13px 18px;font-size:18px;font-weight:900;text-align:left;cursor:pointer}.college-category-head svg{width:20px}.college-category-head b{font-size:14px}.college-list{padding:12px 22px 16px}.college-row{display:grid;grid-template-columns:34px minmax(0,1fr) 110px;gap:10px;padding:9px 0;border-bottom:1px solid #e6edf3;align-items:start}.college-row:last-child{border-bottom:0}.college-no{font-weight:900;color:#075db0;text-align:right}.college-row strong{display:block;font-size:17px;color:#152d40;line-height:1.4}.college-row small{display:block;font-size:13px;color:#627d78;margin-top:3px;line-height:1.4}.college-code{font-size:12px;color:#627d98;text-align:right}.college-source-note{font-size:14px!important;color:#627d98;margin:18px 2px}.college-empty{padding:30px;background:#fff;border:1px solid #d7e1ea;color:#526d82}
+@media(max-width:900px){.affiliated-layout{grid-template-columns:1fr;padding:24px 18px}.affiliated-pdf-sidebar{position:static}.affiliated-directory-head{align-items:stretch;flex-direction:column}.affiliated-search{width:100%}.college-row{grid-template-columns:30px 1fr}.college-code{display:none}}
+
+/* Pass 78 — PG Extension & Research Centre directory */
+.pg-centres-wrap{padding:34px clamp(24px,4vw,68px) 56px;background:#f5f8fc;min-height:360px}.pg-centres-wrap h2{margin:0 0 22px;color:#0a3768;font-size:28px}.pg-centres-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.pg-centre-card{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid #d8e2ef;border-left:5px solid #1599d4;border-radius:4px;padding:24px;box-shadow:0 5px 18px rgba(11,55,104,.06)}.pg-centre-number{font-size:14px;font-weight:800;color:#fff;background:#0a3768;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px}.pg-centre-card h3{margin:0 0 8px;color:#0a3768;font-size:22px}.pg-centre-card p{margin:0 0 12px;color:#42566d}.pg-centre-note{display:inline-block;background:#eef6ff;color:#0a3768;padding:7px 10px;border-radius:4px;font-weight:600}.pg-centre-meta{display:flex;flex-wrap:wrap;gap:10px 22px;color:#53677e;font-size:14px}.page-title-band{background:#a90000;border-bottom:3px solid #f0c400;color:#fff;padding:30px clamp(24px,4vw,68px)}.page-title-inner h1{margin:6px 0 8px;font-size:38px}.page-title-inner p{margin:0}.page-kicker{font-size:12px;font-weight:800;letter-spacing:.08em}@media(max-width:760px){.pg-centres-grid{grid-template-columns:1fr}.page-title-inner h1{font-size:30px}}
+
+/* PASS 83 — site-wide body-copy typography + Bharathiar-style administrator profiles */
+/* Normal narrative copy is justified consistently across public website pages. */
+.institutional-page p,
+.official-page-shell p,
+.official-content-shell p,
+.page-shell p,
+.page-container p,
+main p {
+  text-align: justify;
+  text-justify: inter-word;
+  line-height: 1.75;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.administrator-bu-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 18px 42px;
+  background: #fff;
+  color: #111827;
+}
+.administrator-bu-heading { text-align:center; padding:28px 0 16px; }
+.administrator-bu-heading h1 {
+  display:inline-block; margin:0; padding:8px 14px;
+  background:#e1f5fb; color:#075fbd; font-size:30px; line-height:1.15;
+  font-weight:800; text-transform:uppercase;
+}
+.administrator-bu-identity { text-align:center; padding:26px 0 32px; }
+.administrator-bu-photo {
+  display:block; width:auto; height:auto; max-width:min(360px, 88vw); max-height:440px;
+  object-fit:contain; margin:0 auto 24px;
+}
+.administrator-bu-placeholder {
+  width:260px; height:300px; max-width:80vw; margin:0 auto 24px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:#f3f4f6; color:#0b3b6e; gap:12px;
+}
+.administrator-bu-placeholder span { font-size:52px; font-weight:800; }
+.administrator-bu-placeholder svg { width:28px; height:28px; }
+.administrator-bu-identity h2 { margin:0; font-size:32px; line-height:1.25; font-weight:800; color:#111; }
+.administrator-bu-designation { margin-top:14px; font-size:24px; color:#075fbd; }
+.administrator-bu-kannada { margin-top:8px; font-size:19px; color:#475569; }
+.administrator-bu-biography,
+.administrator-bu-contact { width:100%; max-width:none; margin:0; padding:0; }
+.administrator-bu-biography h3,
+.administrator-bu-contact h3 { text-align:center; color:#075fbd; font-size:24px; font-weight:600; margin:0 0 24px; }
+.administrator-bu-biography p,
+.administrator-bu-contact p {
+  width:100%; max-width:none; font-size:19px!important; line-height:1.8!important;
+  text-align:justify!important; text-justify:inter-word; margin:0 0 20px!important;
+  padding:0; letter-spacing:normal; word-spacing:normal;
+}
+.administrator-bu-contact { margin-top:30px; border-top:1px solid #dbe3ea; padding-top:24px; }
+.administrator-bu-contact p { display:flex; align-items:flex-start; gap:10px; }
+.administrator-bu-contact p svg { width:20px; height:20px; flex:0 0 20px; margin-top:7px; color:#075fbd; }
+.administrator-bu-contact a { color:#075fbd; text-decoration:underline; }
+.administrator-bu-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:30px; }
+.administrator-bu-actions a { display:inline-flex; align-items:center; gap:7px; padding:10px 14px; border:1px solid #075fbd; color:#075fbd; font-weight:700; }
+.administrator-bu-actions a svg { width:16px; height:16px; }
+.administrator-empty { padding-top:60px; text-align:center; }
+@media (max-width: 760px) {
+  .administrator-bu-page { padding-left:14px; padding-right:14px; }
+  .administrator-bu-heading h1 { font-size:24px; }
+  .administrator-bu-identity h2 { font-size:26px; }
+  .administrator-bu-designation { font-size:21px; }
+  .administrator-bu-biography p,
+  .administrator-bu-contact p { text-align:left!important; hyphens:none; }
+}
+
+/* Pass 90 — Constituent college internal navigation: BU-themed left sidebar */
+.law-unit-page{
+  display:grid;
+  grid-template-columns:minmax(230px,280px) minmax(0,1fr);
+  column-gap:28px;
+  align-items:start;
+}
+.law-unit-page>.law-unit-title,
+.law-unit-page>.law-unit-hero{
+  grid-column:1 / -1;
+}
+.law-unit-page>.law-tabs{
+  grid-column:1;
+  display:flex;
+  flex-direction:column;
+  flex-wrap:nowrap;
+  gap:7px;
+  margin:0;
+  position:sticky;
+  top:18px;
+  align-self:start;
+}
+.law-unit-page>.law-tabs a{
+  width:100%;
+  min-height:52px;
+  justify-content:flex-start;
+  text-align:left;
+  padding:13px 16px;
+  background:#0b3b68;
+  color:#fff;
+  border:1px solid #174f80;
+  border-left:5px solid #f4c430;
+  border-radius:4px;
+  box-shadow:none;
+}
+.law-unit-page>.law-tabs a:hover{
+  background:#124f85;
+  color:#fff;
+}
+.law-unit-page>.law-tabs a.active,
+.law-unit-page>.pe-tabs a.active{
+  background:#f4c430;
+  color:#082f57;
+  border-color:#d6a900;
+  border-left-color:#082f57;
+  box-shadow:none;
+}
+.law-unit-page>.law-tab-panel{
+  grid-column:2;
+  margin:0;
+  min-width:0;
+}
+@media(max-width:800px){
+  .law-unit-page{grid-template-columns:1fr;row-gap:16px}
+  .law-unit-page>.law-unit-title,
+  .law-unit-page>.law-unit-hero,
+  .law-unit-page>.law-tabs,
+  .law-unit-page>.law-tab-panel{grid-column:1}
+  .law-unit-page>.law-tabs{position:static}
+  .law-unit-page>.law-tabs a{flex:0 0 auto;text-align:left}
+}
+
+
+/* PASS 95 — Constituent college faculty uses the same visual structure as department faculty */
+.constituent-faculty-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-top:18px}
+.constituent-faculty-card{display:grid;grid-template-columns:145px minmax(0,1fr);gap:20px;border-bottom:1px solid #dbe3ea;padding-bottom:24px;align-items:start}
+.constituent-faculty-photo{width:145px;height:165px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #dbe3ea;background:#f1f5f9;color:#94a3b8}
+.constituent-faculty-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.constituent-faculty-photo svg{width:78px;height:78px}
+.constituent-faculty-copy{min-width:0;color:#1e293b;font-size:16px;line-height:1.45}
+.constituent-faculty-copy h3{margin:0!important;padding:0 0 5px!important;border-bottom:2px solid #2563eb;color:#0f172a!important;font-size:18px!important;font-weight:800!important;text-transform:uppercase}
+.constituent-faculty-copy p{margin:6px 0!important;line-height:1.45!important}
+.constituent-faculty-designation{font-weight:500}
+.constituent-faculty-copy ul{margin:4px 0 0 20px;list-style:disc}
+.constituent-faculty-more{text-align:right}
+.constituent-faculty-more a{font-weight:700;color:#1d4ed8;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.constituent-faculty-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.constituent-faculty-card{grid-template-columns:1fr}.constituent-faculty-photo{width:130px;height:150px}}
+
+/* PASS 96 — faculty More opens a full Bangalore University themed profile page */
+.constituent-faculty-more button{background:none;border:0;padding:0;color:#0b5ed7;text-decoration:underline;font-weight:700;cursor:pointer}
+
+
+/* PASS 109 — editorial Vice Chancellor message */
+.vc-story-body{background:#f7f9fc;padding:0!important}
+.vc-story-intro{margin:0!important;padding:30px;background:linear-gradient(135deg,#eef5fc,#fff);border-bottom:1px solid #dbe4ef;grid-template-columns:150px 1fr!important;align-items:center!important}
+.vc-story-intro img{width:150px!important;max-height:190px;object-fit:contain;background:#fff}
+.vc-story-intro p{font-size:18px;line-height:1.75!important;color:#25364d!important;font-weight:600!important}
+.vc-message-label{display:inline-block;margin-bottom:9px;color:#a71919;font-size:12px;font-weight:900;letter-spacing:.13em}
+.vc-at-glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:22px 28px;background:#fff;border-bottom:1px solid #e2e8f0}
+.vc-at-glance>div{padding:16px 14px;border-radius:12px;background:#082f5b;color:#fff;border-bottom:4px solid #d7a719;text-align:center}
+.vc-at-glance strong{display:block;font-size:24px;line-height:1.1;font-weight:900}
+.vc-at-glance span{display:block;margin-top:6px;font-size:12px;line-height:1.3;font-weight:700;opacity:.92}
+.vc-message-sections{display:grid;gap:11px;padding:24px 28px 32px}
+.vc-message-card{background:#fff;border:1px solid #dce4ee;border-radius:12px;overflow:hidden;box-shadow:0 5px 16px rgba(15,23,42,.04)}
+.vc-message-card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:42px 1fr 28px;gap:10px;align-items:center;padding:15px 18px;color:#123c69;font-weight:850;font-size:17px}
+.vc-message-card summary::-webkit-details-marker{display:none}
+.vc-card-number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eef4fb;color:#a71919;font-size:12px;font-weight:900}
+.vc-card-plus{font-size:24px;text-align:center;color:#a71919;transition:transform .2s ease}
+.vc-message-card[open] .vc-card-plus{transform:rotate(45deg)}
+.vc-message-card[open] summary{border-bottom:1px solid #edf1f5;background:#fbfdff}
+.vc-message-card-copy{padding:17px 20px 20px 70px;border-left:4px solid #d7a719}
+.vc-message-card-copy p{margin:0;font-size:17px;line-height:1.78;color:#42526a;text-align:justify}
+@media(max-width:760px){.vc-story-intro{grid-template-columns:1fr!important;text-align:center!important}.vc-story-intro img{margin:auto}.vc-at-glance{grid-template-columns:repeat(2,1fr);padding:16px}.vc-message-sections{padding:16px}.vc-message-card summary{font-size:15px}.vc-message-card-copy{padding:15px 16px;border-left:3px solid #d7a719}.vc-message-card-copy p{text-align:left;font-size:16px}}
+
+.vc-message-signoff{
+  margin:24px 4px 6px;
+  text-align:right;
+  font-size:20px;
+  font-weight:700;
+  color:#0b3b68;
+}
+
+/* Pass 114 — full-width To Reach Us / Locate Us below home gallery */
+.home-reach-locate{
+  width:100vw;
+  max-width:none!important;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  padding:48px 0 0;
+  background:#fff;
+}
+.home-reach-locate-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  width:100%;
+  max-width:none!important;
+  margin:0;
+}
+.home-reach-panel,.home-locate-panel{padding:0 36px 48px}
+.home-reach-panel{border-right:1px solid #d7dde5}
+.home-reach-title{margin:0 0 14px;color:#d32222;font-size:22px;font-weight:500}
+.home-reach-tabs{display:flex;flex-wrap:wrap;gap:7px;border-bottom:1px solid #cbd2da}
+.home-reach-tabs button{border:1px solid #cbd2da;border-bottom:0;background:#eef1f4;padding:12px 15px;font-size:13px;font-weight:800;color:#172033}
+.home-reach-tabs button.active{background:#7b8187;color:#fff}
+.home-reach-body,.home-locate-body{min-height:390px;border:1px solid #cbd2da;border-top:0;background:#fff}
+.home-reach-body{padding:24px;font-size:17px;line-height:1.75;color:#26364b}
+.home-reach-body strong{display:block;color:#111827}
+.home-reach-body p{margin:0}
+.home-yellow-btn{margin-top:18px;border:0;background:#f7c600;padding:10px 16px;font-weight:800;color:#172033;text-decoration:none}
+.home-locate-body iframe{display:block;width:100%;height:390px;border:0}
+.home-locate-placeholder{height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;background:#f8fafc;color:#64748b}
+.home-locate-placeholder strong{font-size:24px;color:#334155}
+.home-locate-placeholder p{max-width:600px;margin-top:10px;font-size:17px;line-height:1.6}
+@media(max-width:900px){
+ .home-reach-locate-grid{grid-template-columns:1fr}
+ .home-reach-panel{border-right:0;border-bottom:1px solid #d7dde5}
+ .home-reach-panel,.home-locate-panel{padding-left:18px;padding-right:18px}
+}
+
+/* Pass 115 — interactive campus bird-view navigator */
+.campus-bird-map{display:grid;grid-template-columns:minmax(280px,34%) 1fr;height:470px;background:#fff}
+.campus-bird-map-list{min-width:0;border-right:1px solid #cbd2da;display:flex;flex-direction:column}
+.campus-bird-map-list-head{padding:14px 16px;background:#0b2f5b;color:#fff;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.campus-bird-map-list-head strong{font-size:16px}.campus-bird-map-list-head span{font-size:12px;color:#f7c600;white-space:nowrap}
+.campus-bird-map-scroll{overflow:auto;flex:1}
+.campus-bird-map-scroll button{width:100%;display:flex;gap:10px;text-align:left;border:0;border-bottom:1px solid #e5e7eb;background:#fff;padding:11px 12px;color:#26364b}
+.campus-bird-map-scroll button:hover,.campus-bird-map-scroll button.active{background:#eef5ff}
+.campus-bird-map-scroll button>span{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:grid;place-items:center;background:#edf2f7;color:#c81e1e;font-size:12px;font-weight:800}
+.campus-bird-map-scroll button.active>span{background:#0b2f5b;color:#fff}
+.campus-bird-map-scroll strong{display:block;font-size:13px;line-height:1.3}.campus-bird-map-scroll small{display:block;margin-top:4px;color:#64748b;line-height:1.35}
+.campus-bird-map-view{min-width:0;display:flex;flex-direction:column}.campus-bird-map-view iframe{width:100%;height:390px;border:0;display:block}
+.campus-bird-map-caption{min-height:80px;padding:11px 14px;display:flex;justify-content:space-between;gap:14px;align-items:center;background:#f8fafc}
+.campus-bird-map-caption strong{display:block;color:#0b2f5b}.campus-bird-map-caption p{margin:3px 0 0;font-size:12px;line-height:1.4;color:#64748b}
+.campus-bird-map-caption a{flex:0 0 auto;background:#f7c600;color:#172033;padding:9px 12px;font-weight:800;text-decoration:none}
+.home-drone-video{height:470px;background:#000}.home-drone-video iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:760px){.campus-bird-map{grid-template-columns:1fr;height:auto}.campus-bird-map-list{border-right:0;border-bottom:1px solid #cbd2da}.campus-bird-map-scroll{max-height:260px}.campus-bird-map-view iframe{height:330px}}
+
+/* Pass 116 — University Map location list scrolling */
+.campus-bird-map{height:540px;min-height:540px;overflow:hidden}
+.campus-bird-map-list{height:540px;min-height:0;overflow:hidden}
+.campus-bird-map-scroll{flex:1 1 0;min-height:0;overflow-y:scroll!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch}
+.campus-bird-map-scroll::-webkit-scrollbar{width:11px}
+.campus-bird-map-scroll::-webkit-scrollbar-track{background:#eef2f6}
+.campus-bird-map-scroll::-webkit-scrollbar-thumb{background:#8796a8;border:2px solid #eef2f6;border-radius:10px}
+.campus-bird-map-view{height:540px;min-height:0;overflow:hidden}
+.campus-bird-map-view iframe{height:450px}
+@media(max-width:760px){.campus-bird-map{height:auto;min-height:0;overflow:visible}.campus-bird-map-list{height:350px}.campus-bird-map-view{height:auto}.campus-bird-map-view iframe{height:340px}}
+
+/* Pass 117 — make Campus Map CMS clearly visible in the admin left panel */
+.cms-campus-nav-card{
+ width:100%;display:flex;align-items:center;gap:10px;border:1px solid #86d7a0;
+ background:#fff;padding:11px 10px;text-align:left;color:#123b2a;
+ box-shadow:0 1px 2px rgba(0,0,0,.04)
+}
+.cms-campus-nav-card:hover{background:#f0fff5;border-color:#38a169}
+.cms-campus-nav-icon{width:34px;height:34px;flex:0 0 34px;border-radius:8px;display:grid;place-items:center;background:#15803d;color:#fff}
+.cms-campus-nav-card strong{display:block;font-size:13px;line-height:1.2}
+.cms-campus-nav-card small{display:block;margin-top:3px;font-size:10px;color:#64748b}
+.cms-campus-manage-pill{flex:0 0 auto;border-radius:999px;background:#15803d;color:#fff;padding:5px 8px;font-size:10px;font-weight:900}
+
+/* Pass 120 — Bangalore University AI Assistant */
+.bu-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:9000;border:0;border-radius:999px;background:#082d50;color:#fff;padding:12px 17px;display:flex;align-items:center;gap:8px;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,.28);border-bottom:3px solid #f7c600}.bu-ai-launcher svg{width:22px}
+.bu-ai-panel{position:fixed;right:22px;bottom:82px;z-index:9001;width:min(410px,calc(100vw - 24px));height:min(650px,calc(100vh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid #cad5e1;border-radius:18px;overflow:hidden;box-shadow:0 22px 65px rgba(0,0,0,.32)}
+.bu-ai-panel>header{background:linear-gradient(110deg,#082d50,#0c4d80);color:#fff;padding:13px 14px;display:flex;align-items:center;gap:10px}.bu-ai-avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#f7c600;color:#082d50}.bu-ai-avatar svg{width:23px}.bu-ai-panel header strong{display:block;font-size:16px}.bu-ai-panel header small{display:flex;align-items:center;gap:5px;color:#dce8f2;font-size:10px}.bu-ai-panel header small i{width:7px;height:7px;border-radius:50%;background:#43d17c}.bu-ai-panel header>button{margin-left:auto;border:0;background:transparent;color:#fff}.bu-ai-panel header>button svg{width:20px}
+.bu-ai-intro{padding:11px 14px 5px}.bu-ai-intro b{display:block;color:#082d50}.bu-ai-intro span{font-size:10px;color:#64748b}
+.bu-ai-starters{display:flex;gap:6px;padding:7px 12px 10px;overflow-x:auto}.bu-ai-starters button{flex:0 0 auto;border:1px solid #d7e0e9;border-radius:999px;background:#f8fafc;padding:6px 8px;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:800;color:#334155}.bu-ai-starters svg{width:13px}
+.bu-ai-messages{flex:1;overflow-y:auto;padding:12px;background:#f5f8fb}.bu-ai-message{max-width:88%;margin:0 0 10px;padding:10px 12px;border-radius:13px;font-size:12px;line-height:1.5;white-space:normal}.bu-ai-message.assistant{background:#fff;border:1px solid #dde5ed;color:#26364b;border-top-left-radius:4px}.bu-ai-message.user{margin-left:auto;background:#082d50;color:#fff;border-top-right-radius:4px}.bu-ai-message button{margin-top:8px;margin-right:5px;border:0;background:#fff3bd;color:#17324d;padding:6px 8px;font-size:10px;font-weight:900;display:inline-flex;gap:4px;align-items:center}.bu-ai-message button svg{width:11px}
+.bu-ai-thinking{display:flex;gap:4px}.bu-ai-thinking span{width:6px;height:6px;border-radius:50%;background:#8091a3}
+.bu-ai-panel>form{display:flex;gap:7px;padding:10px;border-top:1px solid #dce4ec;background:#fff}.bu-ai-panel>form input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:10px 11px;outline:none;font-size:12px}.bu-ai-panel>form button{width:40px;border:0;border-radius:10px;background:#f7c600;color:#082d50;display:grid;place-items:center}.bu-ai-panel>form button svg{width:18px}.bu-ai-panel>footer{padding:0 12px 9px;text-align:center;font-size:9px;color:#7b8794;background:#fff}
+@media(max-width:600px){.bu-ai-launcher{right:12px;bottom:12px}.bu-ai-panel{right:12px;bottom:70px;height:calc(100vh - 90px)}}
+
+.bu-ai-source{display:block;margin-top:7px;padding-top:6px;border-top:1px solid #e5eaf0;color:#718096;font-size:9px;font-weight:700}
+
+
+/* PASS 127 — remove the permanent black/empty submenu block */
+@media (min-width:800px){
+  .bu-side-content.no-submenu{grid-template-columns:230px;}
+  .bu-side-content.has-submenu{grid-template-columns:230px 310px;}
+  .bu-side-submenu{background:#fff!important;}
+  .bu-desktop-tree{background:#fff!important;color:#24364a!important;}
+  .bu-desktop-tree .bu-submenu-link{background:#fff!important;color:#24364a!important;border-bottom:1px solid #e6ebf0!important;}
+  .bu-desktop-tree .bu-submenu-link:hover,
+  .bu-desktop-tree .bu-tree-node:has(.bu-flyout-tree):hover > .bu-submenu-link{background:#f7f9fb!important;color:#8f0000!important;box-shadow:inset 4px 0 #d71920;}
+  .bu-desktop-tree .bu-submenu-link svg{color:#66788a!important;}
+}
+
+/* PASS 131 — stable third-level flyout: no wrapping below Facilities */
+@media (min-width:800px){
+  .bu-side-content.has-submenu{grid-template-columns:230px 310px!important;}
+  .bu-side-content.has-submenu.has-third{grid-template-columns:230px 310px 290px!important;}
+  .bu-side-content.has-third .bu-side-third{grid-column:3;grid-row:1;display:block;min-width:0;overflow-y:auto;background:#fff!important;border-left:1px solid #e1e7ed!important;}
+  .bu-side-content.has-third .bu-third-link{background:#fff!important;color:#24364a!important;border-bottom:1px solid #e6ebf0!important;}
+  .bu-side-content.has-third .bu-third-link:hover,
+  .bu-side-content.has-third .bu-third-link:focus{background:#f7f9fb!important;color:#8f0000!important;}
+  .bu-side-content:not(.has-third) .bu-side-third{display:none!important;}
+}
+
+/* PASS 132 — Facilities > Hostel, Bharathiar-inspired internal structure using BU content */
+.hostel-page-shell{width:100%;padding:18px 4vw 54px;background:#fff}.hostel-page-title{text-align:center;color:#0868b9;font-size:28px;font-weight:800;margin:4px 0 24px}.hostel-hero{max-width:1040px;height:360px;margin:0 auto 28px;border:8px solid #eef1f3;background:linear-gradient(135deg,#dfe8ef,#f8fafc 55%,#d5e0e8);display:flex;align-items:center;justify-content:center}.hostel-hero-mark{width:min(92%,720px);min-height:210px;border:1px solid #cbd5e1;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0b3b68;box-shadow:0 12px 35px #0f172a12}.hostel-hero-mark svg{width:52px;height:52px;margin-bottom:8px}.hostel-hero-mark span{font-size:20px;font-weight:700}.hostel-hero-mark strong{font-size:34px;letter-spacing:.08em}.hostel-hero-mark small{font-size:15px}.hostel-layout{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}.hostel-side-nav{display:flex;flex-direction:column}.hostel-side-nav button{text-align:left;border:0;border-left:3px solid #1478d4;background:#f0f2f4;padding:12px 15px;margin-bottom:2px;font-size:15px;color:#172033;cursor:pointer}.hostel-side-nav button.active{background:#858585;color:#fff;font-weight:700}.hostel-content{font-size:18px;line-height:1.65;color:#1f2937}.hostel-content h2{font-size:21px;color:#0968bd;font-weight:800;margin:0 0 14px}.hostel-content h3{font-size:19px;font-weight:800;margin:20px 0 10px}.hostel-content p{margin:0 0 14px;text-align:justify}.hostel-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:12px 0 22px}.hostel-feature-grid>div{display:flex;gap:10px;align-items:center;padding:12px;border-bottom:1px solid #e5e7eb}.hostel-feature-grid svg{width:20px;height:20px;color:#0875c9;flex:none}.hostel-blue-bar{background:#0795df;color:#fff;font-weight:800;padding:9px 14px;margin:2px 0 18px}.hostel-empty-section{min-height:260px}@media(max-width:800px){.hostel-page-shell{padding-left:16px;padding-right:16px}.hostel-hero{height:250px}.hostel-layout{grid-template-columns:1fr}.hostel-side-nav{display:grid;grid-template-columns:1fr 1fr}.hostel-feature-grid{grid-template-columns:1fr}}
+
+/* PASS 133 — supplied Bangalore University hostel photography */
+.hostel-hero{height:auto!important;min-height:0!important;background:#fff!important;padding:0!important;overflow:hidden}
+.hostel-hero>img{display:block;width:100%;height:auto;object-fit:contain}
+.hostel-subsection{margin:0 0 34px}
+.hostel-subsection h3{color:#0868b9;border-bottom:2px solid #e5edf5;padding-bottom:8px;margin-bottom:14px}
+.hostel-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hostel-photo-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hostel-photo-grid img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:#f7f9fb;border:1px solid #dfe6ec;padding:4px}
+@media(max-width:900px){.hostel-photo-grid-three{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.hostel-photo-grid,.hostel-photo-grid-three{grid-template-columns:1fr}}
+.hostel-rules ol{counter-reset:rule;list-style:none;padding:0;margin:16px 0;display:grid;gap:12px}.hostel-rules li{counter-increment:rule;position:relative;padding:16px 18px 16px 58px;border:1px solid #dbe5ef;border-radius:12px;background:#f8fbff;box-shadow:0 3px 12px #0f172a0a}.hostel-rules li:before{content:counter(rule);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0868b9;color:#fff;font-weight:800}
+.fac-detail{max-width:1240px;margin:0 auto;padding:20px 24px 60px;font-size:19px;line-height:1.65;color:#27364a}.fac-constant{width:100%;height:330px;object-fit:cover;border-radius:18px;box-shadow:0 10px 30px #0f172a20}.fac-title{text-align:center;color:#0868b9;font-size:30px;font-weight:800;margin:24px 0}.fac-section{background:#fff;border:1px solid #dfe7ef;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 5px 18px #0f172a0a}.fac-section h2{font-size:24px;color:#0b4f8a;margin:0 0 12px;font-weight:800}.fac-section h3{font-size:21px;color:#173b62;margin:12px 0 8px;font-weight:800}.fac-stats,.fac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.fac-stat,.fac-card{border:1px solid #dbe5ef;border-radius:14px;padding:18px;background:#f8fbff}.fac-stat strong{display:block;font-size:32px;color:#0868b9}.fac-stat span{font-weight:700}.fac-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.fac-gallery.two{grid-template-columns:repeat(2,minmax(0,1fr))}.fac-gallery img{width:100%;height:230px;object-fit:cover;border-radius:12px}.fac-list{padding-left:24px}.fac-list li{margin:8px 0}.fac-objectives{counter-reset:obj;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;list-style:none}.fac-objectives li{counter-increment:obj;padding:16px 16px 16px 54px;border:1px solid #dbe5ef;border-radius:12px;position:relative;background:#fbfdff}.fac-objectives li:before{content:counter(obj);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:8px;background:#0868b9;color:white;display:grid;place-items:center;font-weight:800}.fac-quote{border-left:5px solid #0868b9;background:#eef7ff;padding:20px 24px;border-radius:10px;font-style:italic}.fac-campus{border-top:4px solid #0868b9}.fac-capacity{font-size:26px;font-weight:800;color:#0868b9}.fac-profile{display:flex;gap:18px;align-items:center;background:#eef7ff;border-radius:14px;padding:20px}.fac-profile strong{font-size:22px;color:#0b4f8a}@media(max-width:800px){.fac-detail{padding:14px}.fac-constant{height:210px}.fac-stats,.fac-grid,.fac-objectives,.fac-gallery,.fac-gallery.two{grid-template-columns:1fr}.fac-gallery img{height:220px}}
+/* Pass 136 — readable Facilities unit/cell pages */
+.fac-detail{max-width:1180px;margin:0 auto;padding:28px 24px 56px}.fac-title{text-align:center;font-size:32px;font-weight:900;color:#0b2f5b;letter-spacing:.02em;margin:4px 0 22px}.fac-constant{width:100%;height:330px;object-fit:cover;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.12)}.fac-section{background:#fff;border:1px solid #dbe3ec;border-radius:16px;padding:24px;margin-top:22px;box-shadow:0 4px 14px rgba(15,23,42,.05)}.fac-section h2{font-size:24px;color:#0b2f5b;font-weight:850;margin:0 0 14px;border-left:5px solid #e5b80b;padding-left:12px}.fac-section h3{font-size:19px;color:#173b67;font-weight:800;margin:0 0 8px}.fac-section p,.fac-card,.fac-profile{font-size:19px;line-height:1.65;color:#334155}.fac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.fac-card{background:#f8fafc;border:1px solid #dce5ee;border-radius:12px;padding:16px;text-decoration:none}.fac-card:hover{border-color:#c3a30a;background:#fffdf3}.fac-profile{background:linear-gradient(135deg,#f8fafc,#eef5fb);border-radius:12px;padding:18px;border:1px solid #d7e2ec}.fac-profile strong{font-size:22px;color:#0b2f5b}.fac-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:20px}.fac-stat{background:#0b2f5b;color:#fff;border-radius:14px;padding:18px;text-align:center}.fac-stat strong{display:block;font-size:30px;color:#f7c600}.fac-stat span{font-size:16px}.fac-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.fac-gallery.two{grid-template-columns:repeat(2,1fr)}.fac-gallery img{width:100%;height:260px;object-fit:cover;border-radius:12px}.fac-objectives{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;counter-reset:item;padding:0;list-style:none}.fac-objectives li{font-size:19px;line-height:1.55;background:#f8fafc;border:1px solid #dce5ee;border-radius:12px;padding:16px}.fac-quote{font-size:20px;line-height:1.7;background:#fffbea;border-left:5px solid #e5b80b;padding:20px;border-radius:10px}@media(max-width:700px){.fac-detail{padding:18px 14px 40px}.fac-title{font-size:25px}.fac-constant{height:220px}.fac-section{padding:18px}.fac-gallery,.fac-gallery.two{grid-template-columns:1fr}.fac-section p,.fac-card,.fac-profile,.fac-objectives li{font-size:18px}}
+
+/* Pass 138 — Centres: single-page, topic-by-topic */
+.centre-page{max-width:1180px;margin:0 auto;padding:28px 28px 58px;color:#26364a;font-size:19px;line-height:1.75}.centre-page>h1{text-align:center;color:#082f5b;font-size:34px;font-weight:800;margin:0 0 22px}.centre-constant{display:block;width:100%;max-height:310px;object-fit:cover;border-radius:6px;margin:0 0 26px;box-shadow:0 7px 24px rgba(15,23,42,.12)}.centre-section{background:#fff;border:1px solid #dce4ed;border-left:5px solid #a71919;padding:22px 26px;margin:0 0 18px;box-shadow:0 3px 14px rgba(15,23,42,.05)}.centre-section h2{font-size:23px;line-height:1.3;color:#8e1717;font-weight:800;margin:0 0 12px}.centre-section p{margin:0 0 12px}.centre-section p:last-child{margin-bottom:0}.centre-section ul,.centre-section ol{padding-left:26px;margin:8px 0}.centre-section li{margin:5px 0}.centre-section strong{color:#172033}@media(max-width:700px){.centre-page{padding:22px 16px 42px;font-size:18px}.centre-page>h1{font-size:28px}.centre-section{padding:18px}.centre-section h2{font-size:21px}}
+/* PASS 139 — Students: reuse existing content first, constant BU image fallback */
+.student-title-row{position:relative}.student-title-row .fac-title{padding-right:130px}.student-manage{position:absolute;right:0;top:0;background:#16833b;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:800;font-size:16px;cursor:pointer}.student-accordions{display:grid;gap:12px;margin-top:20px}.student-accordion{border:1px solid #d7e1eb;border-radius:10px;overflow:hidden;background:#fff}.student-accordion>button{width:100%;border:0;background:#f2f7fb;color:#0b4f8a;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;text-align:left;font-size:19px;font-weight:800;cursor:pointer}.student-accordion>button b{font-size:25px;color:#173b67}.student-programme-list{padding:6px 18px 16px}.student-programme-row{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:14px 4px;border-bottom:1px solid #e7edf3}.student-programme-row:last-child{border-bottom:0}.student-programme-row strong{display:block;font-size:19px;color:#1e293b}.student-programme-row span{display:block;font-size:15px;color:#64748b;margin-top:3px}.student-programme-row em{font-style:normal;white-space:nowrap;background:#eef7ff;color:#0b4f8a;border-radius:999px;padding:7px 12px;font-weight:800;font-size:16px}@media(max-width:700px){.student-title-row .fac-title{padding-right:0;padding-top:48px}.student-manage{top:0}.student-programme-row{align-items:flex-start;flex-direction:column;gap:8px}.student-programme-row em{white-space:normal}}
+
+/* Pass 140: public Students pages + Syllabus navigation */
+.student-title-row .fac-title{padding-right:0}
+.student-manage{display:none!important}
+.syllabus-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;margin-top:22px;align-items:start}
+.syllabus-side{display:grid;gap:8px;background:#fff;border:1px solid #dbe3ec;border-radius:14px;padding:10px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.syllabus-side button{width:100%;border:0;border-radius:9px;background:#f5f8fb;color:#173b67;padding:15px 14px;text-align:left;font-size:17px;font-weight:800;display:flex;justify-content:space-between;gap:10px;cursor:pointer}
+.syllabus-side button:hover,.syllabus-side button.active{background:#0b4f8a;color:#fff}
+.syllabus-side button span{font-size:22px;line-height:1}
+.syllabus-content{background:#fff;border:1px solid #dbe3ec;border-radius:16px;padding:24px;box-shadow:0 4px 14px rgba(15,23,42,.05);font-size:19px;line-height:1.65}
+.syllabus-content h2{font-size:25px;color:#0b2f5b;margin:0 0 12px;border-left:5px solid #e5b80b;padding-left:12px}
+.syllabus-resource-list{display:grid;gap:10px;margin:20px 0}
+.syllabus-resource{display:flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #dce5ee;border-radius:10px;padding:14px 16px;background:#f8fafc}
+.syllabus-resource span{font-weight:700;color:#27364a}
+.syllabus-resource a,.syllabus-official-link{display:inline-block;text-decoration:none;font-weight:800;color:#0b4f8a}
+.syllabus-official-link{margin-top:14px;background:#eef7ff;border:1px solid #cfe3f5;border-radius:9px;padding:11px 15px}
+@media(max-width:800px){.syllabus-layout{grid-template-columns:1fr}.syllabus-resource{align-items:flex-start;flex-direction:column}.syllabus-side button{font-size:16px}}
+.pdf-actions{display:flex;gap:10px;flex-wrap:wrap}.pdf-actions a{border:1px solid #cbdbea;border-radius:8px;padding:8px 11px;background:#fff}.alumni-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}.alumni-card{background:#fff;border:1px solid #dbe3ec;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.06)}.alumni-card>img,.alumni-photo-placeholder{width:100%;height:220px;object-fit:cover;background:#e9eef4;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:#31516f}.alumni-card>div:last-child{padding:17px}.alumni-card h3{margin:0 0 5px;color:#0b2f5b;font-size:21px}.alumni-card span{font-weight:800;color:#9a6c00}.alumni-card p{font-size:17px;line-height:1.55;margin:10px 0 0}@media(max-width:1000px){.alumni-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.alumni-grid{grid-template-columns:1fr}}
+
+/* Pass 143: site-wide accessibility text scaling. Normal body copy = 19px. */
+:root { --bu-body-size: 19px; }
+html[data-font-size="0"] { --bu-body-size: 17px; }
+html[data-font-size="1"] { --bu-body-size: 19px; }
+html[data-font-size="2"] { --bu-body-size: 21px; }
+main p, main li, main td, main th, main label, main input, main textarea, main select { font-size: var(--bu-body-size) !important; }
+.bu-font-control { cursor:pointer; }
+
+/* Pass 145: constant Bangalore University image on every public menu/submenu
+   content page except Departments. Uses one verified local project asset. */
+.global-constant-image-wrap{max-width:1180px;margin:28px auto 0;padding:0 24px}
+.global-constant-image{display:block;width:100%;height:330px;object-fit:cover;border-radius:18px;border:1px solid #dbe3ec;box-shadow:0 8px 24px rgba(15,23,42,.12)}
+@media(max-width:700px){.global-constant-image-wrap{margin-top:18px;padding:0 14px}.global-constant-image{height:220px;border-radius:14px}}
+
+
+/* Pass 148: Bharathiar-style Last Updated metadata */
+.bu-last-updated {
+  width: min(1180px, calc(100% - 40px));
+  margin: 18px auto 22px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+.bu-last-updated-label { font-weight: 600; color: #334155; }
+@media (max-width: 640px) {
+  .bu-last-updated { width: calc(100% - 28px); margin-top: 14px; }
+}
+
+/* Pass 151: universal easy CMS controls for every menu and submenu */
+.cms-tree-item .cms-tree-manage-btn, .cms-tree-manage-btn {
+  flex: 0 0 auto; border: 1px solid #047857; background: #ecfdf5; color: #047857;
+  border-radius: 7px; padding: 4px 6px; font-size: 10px; line-height: 1; font-weight: 800;
+}
+.cms-tree-manage-btn:hover { background: #047857; color: #fff; }
+.bg-\[\#002147\] .cms-tree-manage-btn { border-color: #fbbf24; background: #fbbf24; color: #002147; }
+
+/* Pass 156 — persistent site-wide light/dark theme */
+.bu-app{background:#f8fafc;color:#0f172a;transition:background-color .2s,color .2s}
+.bu-app.theme-dark{background:#0b1220;color:#e5e7eb;color-scheme:dark}
+.theme-dark main,.theme-dark .institutional-page,.theme-dark .home-photo-gallery,.theme-dark .bg-slate-50,.theme-dark .bg-white{background:#0b1220!important;color:#e5e7eb!important}
+.theme-dark .text-slate-900,.theme-dark .text-blue-950,.theme-dark .text-slate-800,.theme-dark .text-slate-700,.theme-dark .text-slate-600,.theme-dark .text-slate-500{color:#e5e7eb!important}
+.theme-dark .border-slate-200,.theme-dark .border,.theme-dark .home-gallery-card{border-color:#334155!important}
+.theme-dark .home-gallery-card,.theme-dark .content-panel,.theme-dark .info-card,.theme-dark .notification-row,.theme-dark .bg-slate-100{background:#111827!important;color:#e5e7eb!important}
+.theme-dark .home-gallery-card figcaption{color:#e5e7eb;background:#111827}
+.theme-dark input,.theme-dark select,.theme-dark textarea{background:#111827!important;color:#f8fafc!important;border-color:#475569!important}
+.theme-dark .bu-last-updated{color:#cbd5e1;border-color:#334155}.theme-dark .bu-last-updated-label{color:#f8fafc}
+.theme-dark a:not(.home-yellow-btn){color:inherit}
+
+/* Pass 157 — AI Assistant dark-theme compatibility */
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"]{background:#0f172a!important;border-color:#334155!important;color:#e5e7eb}
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] .bg-white,
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] .bg-slate-50\/50,
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] .bg-slate-100\/90{background:#111827!important;color:#e5e7eb!important}
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] .border-slate-100,
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] .border-slate-200,
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] .border-slate-300\/80{border-color:#334155!important}
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] input{background:#0f172a!important;color:#f8fafc!important;border-color:#475569!important}
+
+/* Pass 158 — complete dark-theme contrast and surface correction */
+.theme-dark,
+.theme-dark main,
+.theme-dark section,
+.theme-dark article,
+.theme-dark .institutional-page,
+.theme-dark .page-shell,
+.theme-dark .page-content,
+.theme-dark .home-section,
+.theme-dark .home-photo-gallery,
+.theme-dark .online-services-section,
+.theme-dark .explore-section { background-color:#07111f!important; color:#f8fafc!important; }
+.theme-dark h1,.theme-dark h2,.theme-dark h3,.theme-dark h4,.theme-dark h5,.theme-dark h6,
+.theme-dark p,.theme-dark li,.theme-dark dt,.theme-dark dd,.theme-dark label,.theme-dark small,
+.theme-dark .section-note,.theme-dark .section-heading h2,.theme-dark .eyebrow-dark,
+.theme-dark .text-slate-400,.theme-dark .text-slate-500,.theme-dark .text-slate-600,
+.theme-dark .text-slate-700,.theme-dark .text-slate-800,.theme-dark .text-slate-900,
+.theme-dark .text-blue-800,.theme-dark .text-blue-900,.theme-dark .text-blue-950 { color:#f1f5f9!important; }
+.theme-dark .eyebrow-dark,.theme-dark .eyebrow,.theme-dark .text-link { color:#fbbf24!important; }
+.theme-dark .content-panel,.theme-dark .info-card,.theme-dark .service-card,.theme-dark .home-gallery-card,
+.theme-dark .notification-row,.theme-dark .link-list button,.theme-dark .link-list a,
+.theme-dark .department-card,.theme-dark .faculty-card,.theme-dark .profile-card,
+.theme-dark .about-source-card,.theme-dark details,.theme-dark table,.theme-dark .card,
+.theme-dark .bg-white,.theme-dark .bg-slate-50,.theme-dark .bg-slate-100,
+.theme-dark .bg-blue-50\/50 { background:#101b2b!important; color:#f8fafc!important; border-color:#334155!important; }
+.theme-dark th{background:#172338!important;color:#fff!important;border-color:#334155!important}
+.theme-dark td{background:#101b2b!important;color:#e2e8f0!important;border-color:#334155!important}
+.theme-dark input,.theme-dark select,.theme-dark textarea,.theme-dark option{background:#0b1626!important;color:#fff!important;border-color:#475569!important}
+.theme-dark input::placeholder,.theme-dark textarea::placeholder{color:#94a3b8!important}
+.theme-dark .vc-home-section,.theme-dark .vc-modal,.theme-dark .vc-modal-head,.theme-dark .vc-modal-body{background:#101b2b!important;color:#f8fafc!important;border-color:#334155!important}
+.theme-dark .vc-home-copy h2,.theme-dark .vc-home-copy>p:last-of-type,.theme-dark .vc-modal-intro p{color:#f8fafc!important}
+.theme-dark .header-brand-title,.theme-dark .university-title,.theme-dark .site-title{color:#f8fafc!important;opacity:1!important}
+.theme-dark .quick-service-grid>*{background:#101b2b!important;color:#f8fafc!important;border-color:#334155!important}
+.theme-dark .quick-service-grid *{color:#f8fafc!important}
+.theme-dark footer{color:#f8fafc}
+
+/* Pass 158 — AI Assistant must always sit above the site chrome and never expose retrieval/debug sources */
+[aria-label="Bangalore University AI Campus Assistant"]{z-index:9999!important}
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"]{background:#0b1626!important;color:#f8fafc!important}
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] nav,
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] form,
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] .bg-gradient-to-b{background:#101b2b!important;border-color:#334155!important}
+.theme-dark [aria-label="Bangalore University AI Campus Assistant"] button:not(.bg-blue-900):not(.bg-gradient-to-r){border-color:#334155}
+
+
+/* Pass 159 — dark mode must include the complete institutional header, shortcuts and page shells */
+.theme-dark .bu-header,
+.theme-dark .bu-header-main,
+.theme-dark .bu-shortcuts-wrap { background:#07111f!important; border-color:#26364a!important; color:#f8fafc!important; }
+.theme-dark .bu-header-identity h1,
+.theme-dark .bu-header-identity p,
+.theme-dark .bu-header-identity span { color:#f8fafc!important; opacity:1!important; }
+.theme-dark .bu-shortcut,
+.theme-dark .header-action { background:#101b2b!important; color:#f8fafc!important; border-color:#475569!important; }
+.theme-dark .bu-shortcut:hover,
+.theme-dark .header-action:hover { background:#172338!important; color:#fbbf24!important; }
+.theme-dark .bu-shortcuts-wrap { background-image:none!important; }
+.theme-dark .bg-gradient-to-b.from-sky-50,
+.theme-dark .bg-gradient-to-b.from-slate-50,
+.theme-dark [class*="from-sky-50"][class*="to-white"],
+.theme-dark [class*="from-slate-50"][class*="to-white"] { background:#07111f!important; background-image:none!important; color:#f8fafc!important; }
+.theme-dark .min-h-screen.bg-white { background:#07111f!important; color:#f8fafc!important; }
+.theme-dark .bg-sky-50 { background:#101b2b!important; color:#f8fafc!important; }
+.theme-dark .border-sky-100 { border-color:#334155!important; }
+
+/* Pass 160 — exhaustive dark-mode sweep. All light content surfaces inherit the dark palette. */
+.theme-dark [class~="bg-white"],
+.theme-dark [class*="bg-white/"],
+.theme-dark [class~="bg-slate-50"],
+.theme-dark [class~="bg-slate-100"],
+.theme-dark [class~="bg-gray-50"],
+.theme-dark [class~="bg-gray-100"],
+.theme-dark [class~="bg-blue-50"],
+.theme-dark [class*="bg-blue-50/"],
+.theme-dark [style*="background: white"],
+.theme-dark [style*="background:#fff"],
+.theme-dark [style*="background: #fff"],
+.theme-dark [style*="background-color: white"],
+.theme-dark [style*="background-color:#fff"],
+.theme-dark [style*="background-color: #fff"] {
+  background:#101b2b!important;
+  background-color:#101b2b!important;
+  background-image:none!important;
+  color:#f8fafc!important;
+  border-color:#334155!important;
+}
+.theme-dark [class*="text-slate-"],
+.theme-dark [class*="text-gray-"],
+.theme-dark [class*="text-zinc-"],
+.theme-dark [class*="text-neutral-"],
+.theme-dark [class~="text-black"],
+.theme-dark [style*="color: black"],
+.theme-dark [style*="color:#000"],
+.theme-dark [style*="color: #000"] { color:#e5e7eb!important; }
+.theme-dark .breadcrumb,
+.theme-dark .breadcrumbs,
+.theme-dark aside,
+.theme-dark details,
+.theme-dark summary,
+.theme-dark .accordion,
+.theme-dark .accordion-item,
+.theme-dark .tab-content,
+.theme-dark .contact-card,
+.theme-dark .contact-panel,
+.theme-dark .map-panel,
+.theme-dark .sitemap-content,
+.theme-dark .sitemap-tree,
+.theme-dark .department-content,
+.theme-dark .about-content {
+  background-color:#101b2b!important;
+  color:#f8fafc!important;
+  border-color:#334155!important;
+}
+.theme-dark .breadcrumb *, .theme-dark .breadcrumbs *,
+.theme-dark aside p, .theme-dark aside span, .theme-dark aside li,
+.theme-dark details p, .theme-dark details span, .theme-dark summary,
+.theme-dark .tab-content *, .theme-dark .contact-panel *, .theme-dark .sitemap-content * {
+  color:#e5e7eb!important;
+}
+.theme-dark iframe { color-scheme:dark; }
+/* Keep intentional brand/action colors intact while correcting pale heading strips. */
+.theme-dark [class*="bg-sky-100"], .theme-dark [class*="bg-sky-50"] { background:#172338!important;color:#f8fafc!important; }
+
+
+/* Pass 161 — definitive theme behaviour and remaining component coverage.
+   Light is the first-visit default (App.tsx falls back to light); dark is opt-in. */
+.theme-dark .welcome-home-section {
+  background:#07111f!important;
+  background-image:none!important;
+  border-color:#334155!important;
+}
+.theme-dark .welcome-home-inner h1 { color:#f8fafc!important; }
+.theme-dark .welcome-story-card,
+.theme-dark .welcome-story-content {
+  background:#101b2b!important;
+  background-image:none!important;
+  color:#f8fafc!important;
+  border-color:#334155!important;
+}
+.theme-dark .welcome-story-content p,
+.theme-dark .welcome-story-content .welcome-lead,
+.theme-dark .welcome-story-label { color:#e5e7eb!important; opacity:1!important; }
+.theme-dark .welcome-story-footer { border-color:#334155!important; }
+.theme-dark .welcome-highlight { color:#fff!important; }
+.theme-dark .welcome-highlight strong,
+.theme-dark .welcome-highlight span { color:#fff!important; }
+
+/* Catch reusable light panels that previously escaped the global theme. */
+.theme-dark .left-sidebar,
+.theme-dark .sidebar,
+.theme-dark .sidebar-card,
+.theme-dark .submenu-panel,
+.theme-dark .submenu-content,
+.theme-dark .content-card,
+.theme-dark .page-card,
+.theme-dark .section-card,
+.theme-dark .accordion-card,
+.theme-dark .accordion-panel,
+.theme-dark .details-card,
+.theme-dark .modal-content,
+.theme-dark .modal-body,
+.theme-dark .drawer,
+.theme-dark .drawer-content {
+  background:#101b2b!important;
+  background-image:none!important;
+  color:#f8fafc!important;
+  border-color:#334155!important;
+}
+.theme-dark .left-sidebar *,
+.theme-dark .sidebar-card *,
+.theme-dark .submenu-panel *,
+.theme-dark .content-card *,
+.theme-dark .page-card *,
+.theme-dark .section-card *,
+.theme-dark .accordion-card *,
+.theme-dark .accordion-panel *,
+.theme-dark .details-card * { color:#e5e7eb!important; }
+
+/* Pass 162: official Enquiry Numbers */
+.enquiry-numbers-page { background: #f8fafc; color: #0f172a; }
+.enquiry-main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 54px; }
+.enquiry-main > h1 { font-size: 32px; font-weight: 800; color: #0b3765; margin: 0 0 8px; }
+.enquiry-intro { font-size: 19px; margin: 0 0 28px; color: #475569; }
+.enquiry-section { margin: 0 0 34px; }
+.enquiry-section h2 { font-size: 25px; font-weight: 750; margin: 0 0 14px; color: #0f172a; }
+.enquiry-table-wrap { overflow-x: auto; border: 1px solid #cbd5e1; background: #fff; }
+.enquiry-table { width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.45; }
+.enquiry-table th, .enquiry-table td { padding: 12px 14px; border: 1px solid #d7dee8; text-align: left; vertical-align: top; }
+.enquiry-table th { background: #0b3765; color: #fff; font-weight: 700; }
+.enquiry-table tbody tr:nth-child(even) { background: #f8fafc; }
+.enquiry-table td:first-child { width: 76px; text-align: center; }
+.enquiry-table td:last-child { white-space: nowrap; font-weight: 650; }
+.enquiry-table a { color: #075985; text-decoration: none; }
+.enquiry-table a:hover { text-decoration: underline; }
+.theme-dark .enquiry-numbers-page { background: #0f1c2c; color: #f8fafc; }
+.theme-dark .enquiry-main > h1, .theme-dark .enquiry-section h2 { color: #fff; }
+.theme-dark .enquiry-intro { color: #dbe7f5; }
+.theme-dark .enquiry-table-wrap, .theme-dark .enquiry-table { background: #111f30; border-color: #405269; color: #f8fafc; }
+.theme-dark .enquiry-table th { background: #123e70; color: #fff; border-color: #52657b; }
+.theme-dark .enquiry-table td { border-color: #405269; color: #f8fafc; }
+.theme-dark .enquiry-table tbody tr:nth-child(even) { background: #17283b; }
+.theme-dark .enquiry-table a { color: #93c5fd; }
+@media (max-width: 640px) { .enquiry-main { width: calc(100% - 28px); padding-top: 24px; } .enquiry-table { min-width: 820px; } }
+
+
+/* PASS 164 — keep the Vice Chancellor message fully inside the viewport. */
+.vc-modal{display:flex;flex-direction:column;max-height:calc(100dvh - 48px);}
+.vc-modal-head{flex:0 0 auto;}
+.vc-modal-body{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;padding-bottom:34px;}
+.vc-message-signoff{padding-bottom:10px;margin-bottom:0;}
+@media(max-width:760px){.vc-modal{max-height:calc(100dvh - 20px)}.vc-modal-body{padding-bottom:26px}}
+
+/* Pass 168 — consistent left-side section navigation for Centres and Cells. */
+.unit-detail-layout{max-width:1440px;margin:0 auto;padding:30px 24px 64px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:30px;align-items:start}
+.unit-detail-sidebar{position:sticky;top:20px;background:#fff;border:1px solid #dbe3ed;border-radius:14px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.unit-detail-sidebar h2{font-size:17px;font-weight:800;color:#123b68;padding:0 4px 14px;border-bottom:1px solid #e2e8f0;margin:0 0 10px}
+.unit-detail-sidebar nav{display:grid;gap:5px;max-height:70vh;overflow:auto}
+.unit-detail-sidebar nav a{display:block;padding:10px 11px;border-radius:8px;color:#334155;font-size:13px;font-weight:650;text-decoration:none;border-left:3px solid transparent}
+.unit-detail-sidebar nav a:hover,.unit-detail-sidebar nav a:focus{background:#eff6ff;color:#123b68;border-left-color:#1d4ed8;outline:none}
+.unit-detail-content{min-width:0;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.04)}
+.unit-detail-content>h1{font-size:clamp(22px,3vw,30px);font-weight:850;color:#123b68;margin:0 0 18px;text-transform:uppercase;letter-spacing:.02em}
+.unit-detail-banner{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin:0 0 22px}
+.unit-detail-content .fac-section,.unit-detail-content .centre-section{scroll-margin-top:24px}
+@media(max-width:850px){.unit-detail-layout{grid-template-columns:1fr;padding:18px 14px 44px;gap:16px}.unit-detail-sidebar{position:static}.unit-detail-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.unit-detail-content{padding:18px}}
+@media(max-width:480px){.unit-detail-sidebar nav{grid-template-columns:1fr}}
